@@ -72,6 +72,13 @@ class Controle(unittest.TestCase):
         self.assertEqual(p.controler(CFG, [exp(str(i), "construction") for i in range(3)], [], []), [])
 
 
+class Doublons(unittest.TestCase):
+    def test_garde_la_ligne_chiffree(self):
+        a, b = (dict(passage(1, 5, c), session="s") for c in ("", "2"))
+        autre = dict(passage(2, 9), session="t")
+        self.assertEqual(p.sans_doublon([b, a, autre]), [autre, b])
+
+
 class Relais(unittest.TestCase):
     def test_reprise_entre_branches(self):
         with tempfile.TemporaryDirectory() as d:

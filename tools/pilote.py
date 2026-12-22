@@ -28,13 +28,22 @@ def lire_csv(texte):
     return list(csv.DictReader(io.StringIO(texte)))
 
 
+def sans_doublon(passages):
+    """Des agents parallèles s'enregistrent dans le désordre, ou complètent le coût d'une même ligne chacun de son côté."""
+    uniques = {}
+    for p in passages:
+        cle = p["date_utc"], p["session"]
+        if cle not in uniques or p["cout_eq_usd"]:
+            uniques[cle] = p
+    return sorted(uniques.values(), key=lambda p: p["date_utc"])
+
+
 def charger(racine=RACINE):
     s = racine / "state"
     return (json.loads((s / "config.json").read_text("utf-8")),
             [json.loads(f.read_text("utf-8")) for f in sorted((s / "experiences").glob("*.json"))],
             lire_csv((s / "registre.csv").read_text("utf-8")),
-            # Des passages parallèles peuvent s'enregistrer dans le désordre.
-            sorted(lire_csv((s / "passages.csv").read_text("utf-8")), key=lambda p: p["date_utc"]))
+            sans_doublon(lire_csv((s / "passages.csv").read_text("utf-8"))))
 
 
 def score(e):

@@ -55,6 +55,7 @@ Ne pousse sur aucune autre branche, et jamais avec `--force`.
 2. Poste une carte `message_compose_v1` par destinataire, une à la fois : seule la dernière garde son bouton Envoyer.
 3. Envoie avec Gmail seulement après l'appui du propriétaire, puis marque le brouillon comme envoyé. Prépare alors le suivant.
 4. Dans le dépôt, note le nombre d'envois et de réponses, jamais le nom ni l'adresse d'une personne.
+5. À chaque passage, si des e-mails sont partis, cherche leurs réponses par sujet. Une réponse positive passe avant tout le reste du passage.
 Gmail sert à ces envois et à lire les réponses à ces mêmes messages, rien d'autre.
 
 ## Commenter sur GitHub
