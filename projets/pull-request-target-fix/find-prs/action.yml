@@ -1,0 +1,30 @@
+name: Find pull requests of a workflow_run
+description: Gives the numbers of the open pull requests, forks included, that started a workflow_run. No checkout, no artifact.
+inputs:
+  token:
+    description: Token that can read pull requests
+    default: ${{ github.token }}
+  head-owner:
+    description: Owner of the head repository
+    default: ${{ github.event.workflow_run.head_repository.owner.login }}
+  head-branch:
+    description: Head branch
+    default: ${{ github.event.workflow_run.head_branch }}
+  head-sha:
+    description: Head commit
+    default: ${{ github.event.workflow_run.head_sha }}
+outputs:
+  numbers:
+    description: One number per line. Empty when the commit is no longer the head of an open pull request.
+    value: ${{ steps.find.outputs.numbers }}
+runs:
+  using: composite
+  steps:
+    - id: find
+      shell: bash
+      run: bash "$GITHUB_ACTION_PATH/find.sh"
+      env:
+        GH_TOKEN: ${{ inputs.token }}
+        HEAD_OWNER: ${{ inputs.head-owner }}
+        HEAD_BRANCH: ${{ inputs.head-branch }}
+        HEAD_SHA: ${{ inputs.head-sha }}
