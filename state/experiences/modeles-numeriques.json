@@ -1,0 +1,11 @@
+{
+ "id": "modeles-numeriques",
+ "famille": "modèles",
+ "nom": "Modèles et tableurs génériques",
+ "statut": "arretee",
+ "potentiel": 3,
+ "probabilite": 2,
+ "autonomie": 4,
+ "effort": 2,
+ "decision": "2026-12-22 : modèles gratuits déjà nombreux (artisans, Airbnb, micro-entreprise)"
+}

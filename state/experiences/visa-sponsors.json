@@ -1,0 +1,25 @@
+{
+ "id": "visa-sponsors",
+ "famille": "registres publics",
+ "compte": "aucun",
+ "nom": "Vérificateur d'employeurs qui peuvent parrainer un visa de travail (Royaume-Uni, Pays-Bas, Irlande)",
+ "statut": "publication",
+ "potentiel": 3,
+ "probabilite": 2,
+ "autonomie": 5,
+ "effort": 2,
+ "hypothese": "Des recruteurs et des candidats veulent contrôler une liste entière d'employeurs, ce que les outils gratuits trouvés ne proposent pas",
+ "mesure": "Compteurs visa-sponsors-usage, visa-sponsors-liste et visa-sponsors-interet, plus les visites GoatCounter",
+ "seuil": "200 visiteurs, 30 listes contrôlées et 10 demandes d'alertes",
+ "critere_arret": "Objectif manqué le 2027-01-12 : arrêt, sauf si l'Apify Store est ouvert d'ici là",
+ "canal": "Recherche web (Google, Bing), incertain pour une page neuve. Canal bien plus fort si un compte existe un jour : l'Apify Store",
+ "encaissement": "Aucun pendant ce test : il mesure la demande. Ensuite, contrôle à l'usage à 0,002 $ par fiche trouvée",
+ "sources": [
+  "https://api.apify.com/v2/store?search=visa%20sponsor&limit=30",
+  "https://applywave.app/tools/sponsor-check?country=NL"
+ ],
+ "note": "Demande : 100 utilisateurs dont 44 sur 30 jours pour le premier outil britannique de l'Apify Store. Outils néerlandais : 1 utilisateur chacun. Outil irlandais : aucun trouvé. Concurrent gratuit sérieux : applywave.app, sept pays, recherche une par une. Données à rafraîchir une fois par semaine : python3 build.py dans projets/visa-sponsor-registers, puis fin.",
+ "debut": "2026-12-22",
+ "echeance": "2027-01-12",
+ "dernier_passage": "2026-12-22"
+}

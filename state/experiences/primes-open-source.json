@@ -1,0 +1,15 @@
+{
+ "id": "primes-open-source",
+ "famille": "primes",
+ "nom": "Primes en argent sur des tickets GitHub (Algora, Opire)",
+ "statut": "idee",
+ "potentiel": 3,
+ "probabilite": 1,
+ "autonomie": 3,
+ "effort": 3,
+ "sources": [
+  "https://dev.to/dyclgtm/i-scanned-1500-github-bounties-with-an-ai-agent-the-public-bounty-market-is-broken-in-2026-33pg"
+ ],
+ "bloque_par": "Demande un compte de paiement, et proposer du code ailleurs est un nouveau canal",
+ "note": "Acheteurs déjà présents, mais un auteur qui a balayé environ 1 500 primes en trouve moins de 5 % en vrais dollars, avec 8 à 158 propositions concurrentes par prime."
+}

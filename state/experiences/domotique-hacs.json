@@ -1,0 +1,14 @@
+{
+ "id": "domotique-hacs",
+ "famille": "domotique",
+ "nom": "Intégration Home Assistant pour un service régional peu servi",
+ "statut": "idee",
+ "potentiel": 2,
+ "probabilite": 2,
+ "autonomie": 3,
+ "effort": 3,
+ "sources": [
+  "https://api.github.com/search/repositories?q=topic:hacs+created:>2026-12-01"
+ ],
+ "note": "Public présent et habitué aux dons, mais très servi : 1 494 dépôts sur ce thème créés depuis le 1er décembre. Demande un dépôt séparé."
+}

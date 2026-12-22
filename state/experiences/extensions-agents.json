@@ -1,0 +1,14 @@
+{
+ "id": "extensions-agents",
+ "famille": "extensions d'agents",
+ "nom": "Extensions Claude Code distribuées par un catalogue dans le dépôt",
+ "statut": "idee",
+ "potentiel": 3,
+ "probabilite": 2,
+ "autonomie": 4,
+ "effort": 2,
+ "sources": [
+  "https://code.claude.com/docs/en/discover-plugins.md"
+ ],
+ "note": "Un dépôt GitHub suffit comme catalogue, sans compte. Aucun paiement intégré trouvé dans la documentation lue. La découverte passe surtout par le catalogue officiel."
+}

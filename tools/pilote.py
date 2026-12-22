@@ -13,6 +13,7 @@ import json
 import pathlib
 import subprocess
 import sys
+import time
 
 RACINE = pathlib.Path(__file__).resolve().parent.parent
 NOTES = ("potentiel", "probabilite", "autonomie", "effort")
@@ -30,9 +31,10 @@ def lire_csv(texte):
 def charger(racine=RACINE):
     s = racine / "state"
     return (json.loads((s / "config.json").read_text("utf-8")),
-            json.loads((s / "experiences.json").read_text("utf-8")),
+            [json.loads(f.read_text("utf-8")) for f in sorted((s / "experiences").glob("*.json"))],
             lire_csv((s / "registre.csv").read_text("utf-8")),
-            lire_csv((s / "passages.csv").read_text("utf-8")))
+            # Des passages parallèles peuvent s'enregistrer dans le désordre.
+            sorted(lire_csv((s / "passages.csv").read_text("utf-8")), key=lambda p: p["date_utc"]))
 
 
 def score(e):
@@ -89,8 +91,7 @@ def controler(cfg, exps, registre, passages):
         try:
             horodatage(p)
             float(p["cout_eq_usd"] or 0)
-            if int(p["numero"]) != n:
-                err.append(f"passage {p['numero']} : numéro attendu {n}")
+            int(p["numero"])
         except ValueError:
             err.append(f"passage {n} : date, numéro ou coût invalide")
     return err
@@ -104,8 +105,8 @@ def choisir_role(cfg, exps, passages, maintenant, dernier_bilan=None):
             return "repos", "un passage a eu lieu il y a moins de %s h" % cfg["ecart_min_heures"]
     if conso(passages, maintenant) >= cfg["plafond_7j_eq_usd"]:
         return "repos", "plafond de consommation atteint sur 7 jours"
-    # Lissage : au plus deux jours de budget moyen par 24 h, pour ne pas vider la semaine d'un coup.
-    if conso(passages, maintenant, 1) >= cfg["plafond_7j_eq_usd"] * 2 / 7:
+    # Lissage : au plus une part du plafond par 24 h, pour ne pas vider la semaine d'un coup.
+    if conso(passages, maintenant, 1) >= cfg["plafond_7j_eq_usd"] * cfg["part_24h"]:
         return "repos", "budget des dernières 24 h utilisé"
     actifs = [e for e in exps if e["statut"] in ACTIFS]
     echus = [e for e in actifs if dt.date.fromisoformat(e["echeance"]) <= jour]
@@ -138,13 +139,9 @@ def git(*args, ok=True):
     return r.stdout.strip() if r.returncode == 0 else None
 
 
-def numero(ref):
+def nombre_passages(ref):
     texte = git("show", f"{ref}:state/passages.csv", ok=False)
-    lignes = lire_csv(texte) if texte else []
-    try:
-        return int(lignes[-1]["numero"]) if lignes else 0
-    except (KeyError, ValueError):
-        return 0
+    return len(lire_csv(texte)) if texte else 0
 
 
 def principale():
@@ -166,8 +163,8 @@ def reprendre():
     if not refs:
         return
     fusionner_principale()
-    source = max(refs, key=numero)
-    if numero(source) > numero("HEAD"):
+    source = max(refs, key=nombre_passages)
+    if nombre_passages(source) > nombre_passages("HEAD"):
         git("merge", "--quiet", "--no-edit", source)
         print("Relais repris depuis", source.removeprefix("refs/remotes/origin/"))
 
@@ -187,6 +184,12 @@ def tableau():
         cfg, exps, passages, maintenant, dt.date.fromisoformat(bilans[-1]) if bilans else None))
 
 
+def verifier_fusion():
+    err = controler(*charger())
+    if err:
+        sys.exit("ERREURS après fusion, branche principale inchangée\n- " + "\n- ".join(err))
+
+
 def finir(message):
     err = controler(*charger())
     if err:
@@ -199,13 +202,16 @@ def finir(message):
     print("Poussé sur", branche)
     if branche == principale():
         return
-    git("fetch", "--quiet", "origin", "+refs/heads/*:refs/remotes/origin/*")
-    fusionner_principale()
-    err = controler(*charger())
-    if err:
-        sys.exit("ERREURS après fusion, branche principale inchangée\n- " + "\n- ".join(err))
-    git("push", "--quiet", "origin", branche, f"{branche}:{principale()}")
-    print("Publié sur", principale())
+    # Un autre agent peut publier au même moment : reprendre sa version et réessayer.
+    for essai in range(4):
+        git("fetch", "--quiet", "origin", "+refs/heads/*:refs/remotes/origin/*")
+        fusionner_principale()
+        verifier_fusion()
+        if git("push", "--quiet", "origin", branche, f"{branche}:{principale()}", ok=False) is not None:
+            print("Publié sur", principale())
+            return
+        time.sleep(2 ** essai)
+    sys.exit("Branche principale occupée : le travail est gardé sur " + branche)
 
 
 def main(args):

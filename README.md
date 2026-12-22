@@ -4,7 +4,7 @@ Des agents autonomes se relaient pour trouver, tester, chiffrer et répliquer de
 
 - `A_FAIRE.md` : les actions du propriétaire, 5 minutes par jour au maximum
 - `CLAUDE.md` : les règles suivies par chaque agent
-- `state/experiences.json` : les tests, leur objectif, leur échéance et leur critère d'arrêt
+- `state/experiences/` : un fichier par test, leur objectif, leur échéance et leur critère d'arrêt
 - `state/registre.csv` : l'argent réellement encaissé
 - `state/passages.csv` : chaque passage et sa consommation
 - `state/apprentissages.md` : ce qui a marché ou échoué

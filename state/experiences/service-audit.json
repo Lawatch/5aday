@@ -1,0 +1,11 @@
+{
+ "id": "service-audit",
+ "famille": "services",
+ "nom": "Audit simple de site web pour petites entreprises, livré par les agents",
+ "statut": "idee",
+ "potentiel": 4,
+ "probabilite": 2,
+ "autonomie": 2,
+ "effort": 3,
+ "note": "Demande un canal de prospection. ComeUp est écarté : le compte est strictement personnel."
+}

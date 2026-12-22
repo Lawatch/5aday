@@ -11,7 +11,7 @@ import pilote as p
 
 T = dt.datetime(2026, 12, 23, 18, 0, tzinfo=dt.timezone.utc)
 CFG = dict(statut_legal_ok=True, max_actifs=3, duree_max_jours=21, ecart_min_heures=3, plafond_7j_eq_usd=20,
-           idees_min=3)
+           idees_min=3, part_24h=2 / 7)
 
 
 def exp(i, statut="idee", **k):
@@ -67,7 +67,6 @@ class Controle(unittest.TestCase):
         self.assertTrue(p.controler(CFG, [exp("x", "construction", canal="")], [], []))
         self.assertTrue(p.controler(CFG, [exp("x", "construction", echeance="2027-03-01")], [], []))
         self.assertTrue(p.controler(CFG, [exp(str(i), "construction") for i in range(4)], [], []))
-        self.assertTrue(p.controler(CFG, IDEES, [], [passage(2, 5)]))
         self.assertTrue(p.controler(CFG, [exp("x", "construction", compte="dedie")], [], []))
         self.assertTrue(p.controler(CFG, [exp(str(i), "construction", famille="web") for i in range(3)], [], []))
         self.assertEqual(p.controler(CFG, [exp(str(i), "construction") for i in range(3)], [], []), [])
@@ -112,6 +111,19 @@ class Relais(unittest.TestCase):
                 g(deux, *c)
             self.assertIn("Publié sur main", lance(un, "fin", "passage 2"))
             self.assertTrue((un / "autre.txt").exists())
+            # Deux agents ajoutent une ligne en parallèle : aucune ne se perd.
+            for ou, n in ((deux, 3), (un, 4)):
+                for c in (("name", "t"), ("email", "t@t")):
+                    g(ou, "config", "user." + c[0], c[1])
+                g(ou, "config", "commit.gpgsign", "false")
+            lance(deux, "debut")
+            for ou, n in ((deux, 3), (un, 4)):
+                with open(ou / "state/passages.csv", "a") as f:
+                    f.write(f"{n},2026-12-0{n}T08:00Z,explorer,,s,,r\n")
+            for ou in (deux, un):
+                self.assertIn("Publié sur main", lance(ou, "fin", "parallèle"))
+            texte = (un / "state/passages.csv").read_text()
+            self.assertTrue("\n3,2026" in texte and "\n4,2026" in texte)
             lance(deux, "debut")
             self.assertIn("2,2026-12-02", (deux / "state/passages.csv").read_text())
             self.assertNotIn("Relais repris", lance(deux, "debut"))

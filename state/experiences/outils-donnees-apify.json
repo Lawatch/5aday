@@ -1,0 +1,17 @@
+{
+ "id": "outils-donnees-apify",
+ "famille": "places de marché de données",
+ "nom": "Outils de données vendus à l'usage sur l'Apify Store",
+ "statut": "idee",
+ "potentiel": 4,
+ "probabilite": 2,
+ "autonomie": 4,
+ "effort": 3,
+ "sources": [
+  "https://docs.apify.com/actors/publishing/monetize.md",
+  "https://docs.apify.com/actors/publishing/monetize/monthly-payouts.md",
+  "https://blog.apify.com/building-98-actors-on-apify-store/"
+ ],
+ "bloque_par": "Demande un compte Apify, donc pas prioritaire",
+ "note": "La place de marché amène des acheteurs. Commission de 20 %, versement PayPal ou Wise dès 20 $, identité vérifiée avant le premier versement. BODACC et BOAMP ont déjà une dizaine d'outils chacun. Un premier outil est prêt et testé en local : projets/visa-sponsor-registers. Il reste à le publier le jour où un compte existe."
+}

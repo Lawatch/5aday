@@ -1,12 +1,14 @@
 {
  "branche_principale": "claude/project-thread-asho8n",
  "statut_legal_ok": true,
- "max_actifs": 5,
+ "max_actifs": 8,
  "duree_max_jours": 21,
  "ecart_min_heures": 2,
  "plafond_7j_eq_usd": 60,
  "canaux_ouverts": [
-  "GitHub : code et pages web dans le dépôt 5aday (2026-12-22)"
+  "GitHub : code et pages web dans le dépôt 5aday (2026-12-22)",
+  "E-mail du propriétaire : envoi après son appui sur Envoyer dans la carte de brouillon (2026-12-22)"
  ],
- "idees_min": 5
+ "idees_min": 5,
+ "part_24h": 0.5
 }

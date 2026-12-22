@@ -1,0 +1,26 @@
+{
+ "id": "reparateur-actions",
+ "famille": "outils pour dépôts GitHub",
+ "compte": "aucun",
+ "nom": "Réparateur des automatisations GitHub bloquées depuis le 2 décembre (pull_request_target)",
+ "statut": "publication",
+ "potentiel": 3,
+ "probabilite": 2,
+ "autonomie": 4,
+ "effort": 1,
+ "hypothese": "Des mainteneurs dont les automatisations se sont arrêtées veulent un diagnostic et un correctif par fichier, et des organisations paieraient pour une migration livrée clé en main",
+ "mesure": "Compteurs prt-fix-depot, prt-fix-copie et prt-fix-interet ; dépôts qui utilisent l'action : gh api -X GET search/code -f q='\"pull-request-target-fix/find-prs\" -repo:lawatch/5aday'",
+ "seuil": "100 dépôts vérifiés, 5 dépôts extérieurs qui utilisent l'action et 3 clics « I would pay »",
+ "critere_arret": "Objectif manqué le 2027-01-12 : arrêt. Le blocage est récent, la demande baissera vite",
+ "canal": "Les utilisateurs sont sur GitHub : l'action se copie d'un dépôt à l'autre et reste visible dans leurs fichiers. Démarrage lent sans réponse directe aux mainteneurs, qui attend l'accord du propriétaire (A_FAIRE.md)",
+ "encaissement": "Aucun pendant ce test. Ensuite, migration payée par des organisations ou GitHub Sponsors, sur le compte unique d'encaissement",
+ "sources": [
+  "https://blog.github.com/changelog/2026-12-02-github-actions-will-block-pull-request-target-by-default-in-affected-public-repo/",
+  "https://github.com/the-blue-alliance/the-blue-alliance/issues/11593",
+  "https://github.com/apache/datafusion/pull/26683"
+ ],
+ "note": "Demande : la recherche GitHub compte 5 924 tickets avec ce mot créés du 2 au 22 décembre (chiffre large, tickets d'agents compris), dont hashicorp, napari et apache. Concurrents vus : ifurs/pr-target-check (1 étoile), une compétence Claude (0 étoile), des dizaines d'audits de sécurité. Écart visé : rien à installer, et l'action gère les forks et les branches à plusieurs pull requests.",
+ "debut": "2026-12-22",
+ "echeance": "2027-01-12",
+ "dernier_passage": "2026-12-22"
+}

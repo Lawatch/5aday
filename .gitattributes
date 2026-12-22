@@ -1,0 +1,4 @@
+# Deux agents peuvent ajouter une ligne en même temps : garder les deux.
+state/*.csv merge=union
+state/*.md merge=union
+A_FAIRE.md merge=union
