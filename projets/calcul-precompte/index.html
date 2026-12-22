@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cotisations prélevées par les plateformes en 2027 : calculez votre virement net</title>
+<meta name="description" content="Micro-entrepreneurs : estimez ce que la plateforme vous versera en 2027 après sa commission et le prélèvement de vos cotisations sociales. Gratuit, sans inscription.">
+<style>
+:root{color-scheme:light dark;--f:#fff;--p:#f1f6f4;--t:#17231f;--b:#7d8d86;--a:#0b6b4f;--i:#fff}
+@media (prefers-color-scheme:dark){:root{--f:#121a18;--p:#1b2623;--t:#e8f0ec;--b:#6d8078;--a:#6fd3ae;--i:#10201a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--f);color:var(--t);font:17px/1.55 system-ui,sans-serif}
+main{max-width:42rem;margin:auto;padding:1.5rem 16px 4rem}
+h1{font-size:1.7rem;line-height:1.2;text-wrap:balance;margin:.5rem 0}
+h2{font-size:1.2rem;margin:2.2rem 0 .5rem}
+a{color:var(--a)}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem;margin:1.5rem 0}
+label{display:grid;gap:.3rem;align-content:end}
+input,select{font:inherit;color:inherit;background:var(--f);border:1px solid var(--b);border-radius:6px;padding:.6rem;width:100%;min-width:0}
+label.case{display:flex;gap:.6rem;align-items:center}
+label.case input{width:1.3rem;height:1.3rem;flex:none}
+:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+#resultat,#interet{background:var(--p);border-radius:10px;padding:1rem}
+dl{margin:0}
+dl div{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.5rem 0;border-bottom:1px solid var(--b)}
+dl div:last-child{border:0}
+dd{margin:0;white-space:nowrap;font-variant-numeric:tabular-nums}
+.net{color:var(--a);font-weight:700;font-size:1.3rem}
+button{font:inherit;font-weight:600;background:var(--a);color:var(--i);border:0;border-radius:6px;padding:.7rem 1rem;cursor:pointer}
+button:disabled{opacity:.6;cursor:default}
+summary{cursor:pointer}
+li{margin:.4rem 0}
+small{font-size:.88rem}
+</style></head><body><main>
+<h1>Combien la plateforme vous versera‑t‑elle en 2027 ?</h1>
+<p>Pour les ventes réalisées à partir du 1er janvier 2027, les plateformes qui encaissent vos clients doivent prélever vos cotisations de micro-entrepreneur avant de vous payer. Estimez votre virement.</p>
+
+<form id="f">
+<label>Ventes du mois sur la plateforme, prix payé par les clients (€)<input id="ca" type="number" inputmode="decimal" min="0" step="any" value="1000"></label>
+<label>Commission et frais retenus par la plateforme (%)<input id="com" type="number" inputmode="decimal" min="0" max="100" step="any" value="10"></label>
+<label>Votre activité<select id="act">
+<option value="svc-com">Services commerciaux, livraison</option>
+<option value="svc-art">Services artisanaux</option>
+<option value="lib">Profession libérale (régime général)</option>
+<option value="cipav">Profession libérale (Cipav)</option>
+<option value="vente-com">Vente de marchandises, commerçant</option>
+<option value="vente-art">Vente de marchandises, artisan</option>
+</select></label>
+<label>Acre (réduction de début d'activité)<select id="acre">
+<option value="0">Non, ou terminée</option>
+<option value="50">Oui, entreprise créée avant le 1er juillet 2026</option>
+<option value="25">Oui, entreprise créée depuis le 1er juillet 2026</option>
+</select></label>
+<label>Ventes du mois hors plateforme (€)<input id="hors" type="number" inputmode="decimal" min="0" step="any" value="0"></label>
+<label>Taux annoncé par la plateforme (%), si vous le connaissez<input id="taux" type="number" inputmode="decimal" min="0" max="100" step="any" placeholder="Laisser vide pour estimer"></label>
+<label class="case"><input id="vl" type="checkbox">J'ai choisi le versement libératoire de l'impôt</label>
+</form>
+
+<section id="resultat" aria-live="polite"><dl>
+<div class="net"><dt>Virement estimé</dt><dd id="r-net"></dd></div>
+<div><dt>Commission de la plateforme</dt><dd id="r-com"></dd></div>
+<div><dt>Prélevé pour l'Urssaf (<span id="r-taux"></span>)</dt><dd id="r-cot"></dd></div>
+<div><dt>Virement sans ce prélèvement</dt><dd id="r-avant"></dd></div>
+<div><dt>À payer vous-même sur vos ventes hors plateforme</dt><dd id="r-hors"></dd></div>
+</dl>
+<p id="alerte" hidden>La commission et le prélèvement dépassent vos ventes : vérifiez les montants saisis.</p>
+<details><summary>Détail du taux</summary><p id="r-detail"></p></details>
+</section>
+
+<section id="interet" hidden style="margin-top:1.5rem">
+<h2 style="margin-top:0">Un suivi chaque mois ?</h2>
+<p>Idée à l'étude : comparer chaque mois ce que vos plateformes ont prélevé avec ce que vous deviez, et préparer votre déclaration pour le reste. Ce service n'existe pas encore. Le paieriez-vous 3 € par mois ?</p>
+<button type="button" id="oui">Oui, je paierais 3 € par mois</button>
+<p id="merci" role="status"></p>
+<p><small>Votre clic est seulement compté, sans e-mail et sans engagement.</small></p>
+</section>
+
+<h2>Le piège à éviter</h2>
+<p>Les cotisations se calculent sur le prix payé par vos clients, commission comprise, et non sur la somme que vous recevez. Pour 1 000 € de ventes et 100 € de commission, la base est 1 000 €.</p>
+
+<h2>Êtes-vous concerné ?</h2>
+<ul>
+<li><strong>Oui</strong> si le client paie la plateforme, qui vous reverse ensuite l'argent.</li>
+<li><strong>Non</strong> si la plateforme vous met seulement en relation et que le client vous paie directement.</li>
+<li><strong>Déjà en place</strong> depuis le 1er octobre 2026 chez les volontaires : Extracadabra, Les Sherpas et Sherpadom, Mon Spécialiste Auto, Student Pop, Truckrs, Uber Eats, Wecasa et Wecasa Care.</li>
+<li><strong>Vente de biens (Etsy, par exemple) :</strong> la loi vise aussi la vente de biens, mais nous n'avons pas trouvé de liste officielle des plateformes. Un report à 2028 voté par le Sénat n'a pas été repris dans la loi adoptée le 18 décembre 2026, que le Conseil constitutionnel examine encore. Demandez confirmation à votre plateforme.</li>
+<li><strong>Nouveaux inscrits :</strong> le prélèvement commence le mois suivant vos débuts sur la plateforme. Déclarez vous-même les ventes du premier mois.</li>
+</ul>
+
+<h2>À savoir</h2>
+<ul>
+<li>Vos cotisations n'augmentent pas : elles sont payées plus tôt, et par la plateforme.</li>
+<li>Vos ventes hors plateforme restent à déclarer vous-même.</li>
+<li>Sans versement libératoire, votre impôt sur le revenu n'est pas prélevé par la plateforme.</li>
+<li>Si vous facturez la TVA, saisissez vos montants hors taxes.</li>
+</ul>
+
+<h2>D'où viennent ces taux ?</h2>
+<p><small>Estimation indicative, sans lien avec l'Urssaf. Taux de cotisations publiés par <a href="https://www.service-public.gouv.fr/entreprendre/vosdroits/F36232">service-public.gouv.fr</a> pour 2026 ; un <a href="https://www.legisocial.fr/reperes-sociaux/cotisations-sociales-auto-entrepreneurs-2027.html">barème 2027 non officiel</a> donne les mêmes. Les taxes de chambre sont celles des départements hors Alsace et Moselle, et ne sont pas dues jusqu'à 5 000 € de ventes par an. Le taux exact est celui que l'Urssaf communique à la plateforme : s'il diffère, saisissez-le plus haut. Vérifié le 22 décembre 2026.</small></p>
+<p><small>Les montants saisis restent dans votre navigateur.<span id="mesure" hidden> Les visites sont comptées par GoatCounter, sans cookie.</span></small></p>
+
+<script>
+// Code du compteur GoatCounter (la partie avant .goatcounter.com). Vide : ni mesure, ni bouton d'intérêt.
+const COMPTEUR='';
+// Taux en % : cot = cotisations, cfp = formation, ch = taxe de chambre, vl = versement libératoire, a50/a25 = cotisations avec Acre.
+const TAUX={
+ 'svc-com':{cot:21.2,cfp:.1,ch:.044,vl:1.7,a50:10.6,a25:15.9},
+ 'svc-art':{cot:21.2,cfp:.3,ch:.48,vl:1.7,a50:10.6,a25:15.9},
+ 'lib':{cot:25.6,cfp:.2,ch:0,vl:2.2,a50:12.8,a25:19.2},
+ 'cipav':{cot:23.2,cfp:.2,ch:0,vl:2.2,a50:11.6,a25:17.4},
+ 'vente-com':{cot:12.3,cfp:.1,ch:.015,vl:1,a50:6.2,a25:9.3},
+ 'vente-art':{cot:12.3,cfp:.3,ch:.22,vl:1,a50:6.2,a25:9.3}
+};
+const $=i=>document.getElementById(i);
+const n=(i,max=Infinity)=>Math.min(max,Math.max(0,parseFloat($(i).value)||0));
+const cent=v=>Math.round((v+Number.EPSILON)*100)/100;
+const eur=v=>(v||0).toLocaleString('fr-FR',{style:'currency',currency:'EUR'});
+const pct=v=>v.toLocaleString('fr-FR',{maximumFractionDigits:3})+' %';
+function calc(){
+ const a=TAUX[$('act').value],acre=$('acre').value,vl=$('vl').checked?a.vl:0;
+ const cot=acre==='50'?a.a50:acre==='25'?a.a25:a.cot,estime=cot+a.cfp+a.ch+vl;
+ const saisi=$('taux').value!=='',taux=saisi?n('taux',100):estime;
+ const ca=n('ca'),com=cent(ca*n('com',100)/100),pre=cent(ca*taux/100),net=cent(ca-com-pre);
+ $('r-net').textContent=eur(net);
+ $('r-com').textContent=eur(com);
+ $('r-taux').textContent=pct(taux);
+ $('r-cot').textContent=eur(pre);
+ $('r-avant').textContent=eur(cent(ca-com));
+ $('r-hors').textContent=eur(cent(n('hors')*estime/100));
+ $('alerte').hidden=net>=0;
+ $('r-detail').textContent=(saisi?'Taux que vous avez saisi. Notre estimation : ':'')+'cotisations '+pct(cot)+', formation '+pct(a.cfp)+(a.ch?', taxe de chambre '+pct(a.ch):'')+(vl?', impôt '+pct(vl):'')+', soit '+pct(estime)+'.';
+}
+$('f').oninput=calc;$('f').onsubmit=e=>e.preventDefault();calc();
+if(COMPTEUR){
+ const s=document.createElement('script');
+ s.async=true;s.src='https://gc.zgo.at/count.js';s.dataset.goatcounter='https://'+COMPTEUR+'.goatcounter.com/count';
+ s.onload=()=>{$('interet').hidden=false;$('mesure').hidden=false};
+ document.body.append(s);
+ $('oui').onclick=()=>{
+  if(!window.goatcounter?.count){$('merci').textContent="Votre réponse n'a pas pu être comptée. Réessayez dans un instant.";return}
+  window.goatcounter.count({path:'interet-suivi-3-euros',title:'Paierait 3 € par mois',event:true});
+  $('oui').disabled=true;$('merci').textContent='Merci, votre réponse est comptée.';
+ };
+}
+</script></main></body></html>
