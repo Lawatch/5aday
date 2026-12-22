@@ -1,0 +1,40 @@
+{
+ "id": "concours-commandes",
+ "famille": "concours et commandes",
+ "compte": "aucun",
+ "nom": "Gagner une somme annoncée : article payé proposé au magazine PHP Architect",
+ "statut": "publication",
+ "potentiel": 2,
+ "probabilite": 2,
+ "autonomie": 3,
+ "effort": 1,
+ "hypothese": "Un magazine technique achète un article déjà écrit et testé sur un problème daté du 2 décembre 2026",
+ "mesure": "Réponse de la rédaction, puis contrat, puis paiement reçu",
+ "seuil": "1 proposition acceptée par un payeur",
+ "critere_arret": "Aucune acceptation le 2027-01-12 après une relance au plus : proposer le texte à un autre payeur ou arrêter",
+ "canal": "E-mail à l'adresse de la rédaction, publiée sur la page des auteurs",
+ "encaissement": "Le magazine paie l'auteur. Il annonce un paiement sans montant ; une liste tenue par des auteurs indique 175 $. Contrat au nom légal, donc accord du propriétaire avant signature",
+ "sources": [
+  "https://www.phparch.com/editorial/write-for-us/",
+  "https://www.phparch.com/editorial/editorial-guidelines/",
+  "https://github.com/malgamves/CommunityWriterPrograms"
+ ],
+ "dossier": "Code : projets/concours-phparch/. Texte complet (2 600 mots) hors du dépôt public : /mnt/project-files/concours-phparch/. L'aide de l'IA est annoncée dans l'e-mail, car les pages lues n'ont pas de règle sur l'IA",
+ "envois": 0,
+ "reponses": 0,
+ "date_limite": "Aucune, propositions acceptées en continu",
+ "pistes_suivantes": [
+  "Dyalog APL Challenge, 3 prix de 100 $ par trimestre, dernier jour ouvré de janvier à 9 h (Royaume-Uni) : sans compte, un champ e-mail par problème, 10 problèmes. IA permise mais déconseillée. https://challenge.dyalog.com/",
+  "Nebius AI Builder Hackathon, 50 000 $, 2027-03-11 : compte Devpost exigé, pays limités. https://nebiusaibuilderhackathon.devpost.com/"
+ ],
+ "pistes_ecartees": [
+  "NLnet CodeSupply, 5 000 à 50 000 €, 2027-01-03 : propositions écrites par IA inéligibles",
+  "The Ecologist et MSSQLTips : IA interdite. Simple Talk : contenu généré par IA refusé",
+  "IEEE Spectrum, 500 $ et plus : écriture humaine attendue, 6 à 8 semaines de contrat",
+  "Bugfender : ne cherche pas d'auteurs. SitePoint : n'accepte plus d'articles",
+  "ERA Game Design : prix en bons d'achat. Aurelia : 200 $ d'inscription. Saint-Gall : étudiants en master"
+ ],
+ "debut": "2026-12-22",
+ "echeance": "2027-01-12",
+ "dernier_passage": "2026-12-22"
+}

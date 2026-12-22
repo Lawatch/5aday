@@ -1,0 +1,9 @@
+{
+   "require": {
+      "php": ">=8.2",
+      "symfony/yaml": "^7.0"
+   },
+   "autoload": {
+      "classmap": ["WorkflowAudit.php", "Verdict.php"]
+   }
+}

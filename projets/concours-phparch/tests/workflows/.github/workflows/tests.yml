@@ -1,0 +1,15 @@
+name: Tests
+on: pull_request_target
+permissions:
+  contents: read
+jobs:
+  phpunit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - run: composer install
+      - run: vendor/bin/phpunit
+        env:
+          COVERAGE_TOKEN: ${{ secrets.COVERAGE_TOKEN }}

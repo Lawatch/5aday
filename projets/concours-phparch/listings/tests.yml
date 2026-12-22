@@ -1,0 +1,20 @@
+name: Tests
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  phpunit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          coverage: pcov
+      - run: composer install --no-progress
+      - run: vendor/bin/phpunit --coverage-clover c.xml
+      - run: php percent.php c.xml > percent.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coverage
+          path: percent.txt
