@@ -1,0 +1,28 @@
+{
+ "id": "donnees-visa-pro",
+ "famille": "vente directe de données",
+ "compte": "commun",
+ "nom": "Veille hebdomadaire du registre britannique des parrains de visa, vendue à des avocats et conseils en immigration",
+ "statut": "publication",
+ "potentiel": 3,
+ "probabilite": 2,
+ "autonomie": 4,
+ "effort": 1,
+ "hypothese": "Des cabinets qui défendent les employeurs parrains paieraient pour savoir chaque semaine qui passe en note B, disparaît du registre ou y entre",
+ "mesure": "E-mails envoyés, réponses reçues, essais acceptés, abonnements payés",
+ "seuil": "1 essai gratuit accepté sur 3 e-mails, puis 1 abonnement payé à 40 £ par mois",
+ "critere_arret": "Aucune réponse positive le 2027-01-12, après 3 e-mails et une relance chacun au plus : arrêt, ou un seul pivot vers les recruteurs",
+ "canal": "E-mail personnalisé à l'adresse professionnelle publiée par le cabinet, envoyé après l'appui du propriétaire",
+ "encaissement": "Le cabinet paie 40 £ par mois sans engagement, après deux fichiers gratuits, sur le compte unique d'encaissement (à ouvrir au premier oui)",
+ "sources": [
+  "https://www.gov.uk/government/publications/register-of-licensed-sponsors-workers",
+  "https://ind.nl/en/disclaimer",
+  "https://apify.com/yappman/uk-sponsor-register-changes"
+ ],
+ "note": "Offre : un fichier CSV chaque lundi à partir du 2027-01-04, filtrable par ville et par secteur (secteur reconnu au nom seulement). Licences : Royaume-Uni en Open Government Licence v3.0, réutilisation permise avec la source ; Pays-Bas, réutilisation permise avec la source ; Irlande non vérifiée, donc hors de l'offre. Mesuré le 2026-12-22 : 142 parrains en note B sur 126 977, dont 75 du soin et de la santé. Prospects retenus : 5 (3 cabinets d'avocats, 1 conseil en immigration, 1 agence néerlandaise), adresses publiées par eux ou leur partenaire. Concurrence : des outils Apify à 3 $ pour 1 000 changements, donc vendre le tri et la livraison, pas la donnée brute. Limite : aucun historique avant le 2026-12-22, les anciens fichiers de GOV.UK renvoient vers le dernier. Chaque semaine : python3 veille.py GB, puis build.py, dans cet ordre.",
+ "emails_envoyes": 0,
+ "reponses": 0,
+ "debut": "2026-12-22",
+ "echeance": "2027-01-12",
+ "dernier_passage": "2026-12-22"
+}

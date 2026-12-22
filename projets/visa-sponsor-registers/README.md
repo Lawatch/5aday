@@ -70,4 +70,12 @@ python3 build.py             # refresh data/ and the figures in index.html
 python3 -m pytest tests && node tests/test_search.js
 ```
 
+Weekly change report (added, removed, downgraded to B, no longer B-rated). Run it before `build.py`, which replaces the saved registers it compares with:
+
+```
+python3 veille.py GB --care --out /tmp/changes.csv
+```
+
+`samples/` holds an example. `--care` recognises care and health providers by their name only, so it misses some.
+
 Before publishing on Apify, copy the event of `.actor/pay_per_event.json` into the pricing settings and do not price `apify-default-dataset-item`, or users would pay for companies without a match.
