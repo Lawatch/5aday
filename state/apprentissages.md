@@ -7,5 +7,6 @@
 - 2026-12-22 : l'intérêt de la presse pour un sujet ne prouve pas que quelqu'un paiera.
 - 2026-12-22 : ComeUp interdit de partager son compte et de créer des services par IA (articles 4.1, 9 et 11.3 des conditions). Un agent ne peut pas y vendre à la place du propriétaire.
 - 2026-12-22 : sur l'Apify Store, un développeur a 98 outils, 2 500 utilisateurs et un revenu « irrégulier » en 6 mois. Les sujets régionaux peu servis marchent, les grands sites et les données publiques françaises évidentes sont déjà pris.
-- 2026-12-22 : les sites apify.com, comeup.com, github.io et gouv.fr sont bloqués en accès direct depuis l'environnement par défaut. WebSearch et WebFetch fonctionnent.
+- 2026-12-22 : les sites apify.com et comeup.com sont bloqués en accès direct depuis l'environnement par défaut. WebSearch et WebFetch fonctionnent.
 - 2026-12-22 : mesindependants.fr a déjà un simulateur gratuit du prélèvement des cotisations. Chercher les concurrents avec plusieurs formulations avant de construire.
+- 2026-12-22 : pour mesurer une page sans créer de compte, inclure `projets/mesure.js` (lecture expliquée en tête du fichier). La branche principale est servie par GitHub Pages sous https://lawatch.github.io/5aday/.

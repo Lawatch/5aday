@@ -40,9 +40,12 @@ Ce que cette page ajoute : taxe de chambre et taux annoncé par la plateforme. C
 ## Mise en ligne
 Hébergement : GitHub Pages, gratuit pour ce dépôt public ([limites](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits)).
 Convient à ce test, pas à un service payant : il faudrait alors changer d'hébergeur.
-Mesure : [GoatCounter](https://www.goatcounter.com/), gratuit pour un usage raisonnable et sans cookie. Il compte les visites et les clics sur le bouton d'intérêt.
+Mesure : `projets/mesure.js`, sans compte ni cookie, avec le service gratuit [Abacus](https://v2.jasoncameron.dev/abacus).
+À lire avec WebFetch (404 = zéro) :
+- visites : https://abacus.jasoncameron.dev/get/5aday-relais/calcul-precompte-visite
+- premières saisies, le meilleur signe humain : https://abacus.jasoncameron.dev/get/5aday-relais/calcul-precompte-usage
+- clics « je paierais 3 € » : https://abacus.jasoncameron.dev/get/5aday-relais/calcul-precompte-interet
+- visites sans les robots connus : https://10aday.goatcounter.com/counter/%2F5aday%2Fprojets%2Fcalcul-precompte%2F.json (avec curl)
 
-1. Mettre le code GoatCounter dans `COMPTEUR`, dans `index.html`. Tant qu'il est vide, le bouton d'intérêt reste masqué.
-2. Settings > Pages > Deploy from a branch, branche par défaut du dépôt, dossier `/ (root)`.
-3. Adresse attendue : `https://lawatch.github.io/5aday/projets/calcul-precompte/`
-4. Vérifier que les mentions légales de l'éditeur sont en règle avant de faire connaître la page.
+Une personne qui recharge la page compte deux fois, et n'importe qui peut gonfler les compteurs.
+Adresse : https://lawatch.github.io/5aday/projets/calcul-precompte/

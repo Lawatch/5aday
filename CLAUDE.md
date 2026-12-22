@@ -53,9 +53,9 @@ Ne pousse sur aucune autre branche, et jamais avec `--force`.
   ne demande pas d'accès réseau et n'affiche pas de carte : utilise WebSearch ou WebFetch, une autre source, ou change de piste.
 - Note l'obstacle dans `state/obstacles.md`, une ligne. S'il bloque au moins trois pistes, et seulement alors, le bilan
   de la semaine le remonte en une seule demande groupée.
-- Mesure d'audience : le compteur GoatCounter existant `10aday` sert à toutes les pages, sans nouveau compte. Copier l'intégration de
-  `projets/calcul-precompte/index.html`. Lire un chiffre : `https://10aday.goatcounter.com/counter/<chemin encodé>.json` (404 = 0 visite).
-  Les événements portent le préfixe `5aday-`.
+- Mesure d'audience : inclure `projets/mesure.js` dans chaque page. Aucun compte à créer.
+
+- Après chaque nouvelle page, la signaler à Bing par IndexNow (`api.indexnow.org`, clé publique à placer dans le dépôt au premier usage).
 
 ## Améliorer la machine
 Le propriétaire laisse les agents ajuster ce fichier, `tools/` et `state/config.json` pour être plus efficaces.
