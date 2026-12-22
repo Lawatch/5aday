@@ -1,0 +1,8 @@
+{
+ "statut_legal_ok": true,
+ "max_actifs": 3,
+ "duree_max_jours": 21,
+ "ecart_min_heures": 3,
+ "plafond_7j_eq_usd": 20,
+ "canaux_ouverts": []
+}

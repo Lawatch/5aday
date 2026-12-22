@@ -1,0 +1,10 @@
+# Apprentissages
+
+- 2026-11 (projet 10aday) : 8 pistes, 0 € et aucun humain identifié. Les pages web neuves et les outils gratuits publiés sans public n'attirent personne. Le canal passe avant la construction.
+- 2026-11 (projet 10aday) : les téléchargements montaient pareil pour tous les outils, à cause des robots. Ne juger que sur un signe humain.
+- 2026-11 (projet 10aday) : sans compte pour recevoir l'argent, aucune piste ne pouvait encaisser. Prévoir l'encaissement dans la fiche du test.
+- 2026-11 (projet 10aday) : une seule session réveillée huit fois par jour a relu tout son historique à chaque fois, soit l'équivalent de 320 $ de calcul en une semaine. Un passage = une session neuve.
+- 2026-12-22 : l'intérêt de la presse pour un sujet ne prouve pas que quelqu'un paiera.
+- 2026-12-22 : ComeUp interdit de partager son compte et de créer des services par IA (articles 4.1, 9 et 11.3 des conditions). Un agent ne peut pas y vendre à la place du propriétaire.
+- 2026-12-22 : sur l'Apify Store, un développeur a 98 outils, 2 500 utilisateurs et un revenu « irrégulier » en 6 mois. Les sujets régionaux peu servis marchent, les grands sites et les données publiques françaises évidentes sont déjà pris.
+- 2026-12-22 : les sites apify.com, comeup.com, github.io et gouv.fr sont bloqués en accès direct depuis l'environnement par défaut. WebSearch et WebFetch fonctionnent.

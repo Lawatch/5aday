@@ -1,0 +1,45 @@
+[
+ {
+  "id": "calcul-precompte",
+  "nom": "Calculateur du virement net après retenue des cotisations par les plateformes (2027)",
+  "statut": "construction",
+  "potentiel": 3, "probabilite": 2, "autonomie": 5, "effort": 1,
+  "hypothese": "Des micro-entrepreneurs cherchent leur net 2027, et certains paieraient un suivi mensuel",
+  "mesure": "visiteurs humains et demandes de version suivie",
+  "seuil": "200 visiteurs et 5 demandes",
+  "critere_arret": "Objectif manqué le 2027-01-12 : arrêt ou un seul pivot",
+  "canal": "À confirmer avant publication : recherche web et communautés de micro-entrepreneurs, avec l'accord du propriétaire",
+  "encaissement": "Aucun pendant ce test : il mesure la demande",
+  "debut": "2026-12-22", "echeance": "2027-01-12", "dernier_passage": "2026-12-22",
+  "bloque_par": "Construit dans un fil dédié du projet : ne pas refaire. Retirer ce champ quand projets/calcul-precompte/ est livré."
+ },
+ {
+  "id": "outils-donnees-apify",
+  "nom": "Outils de données vendus à l'usage sur l'Apify Store",
+  "statut": "idee",
+  "potentiel": 4, "probabilite": 2, "autonomie": 4, "effort": 3,
+  "sources": ["https://docs.apify.com/actors/publishing/monetize.md", "https://docs.apify.com/actors/publishing/monetize/monthly-payouts.md", "https://blog.apify.com/building-98-actors-on-apify-store/"],
+  "note": "La place de marché amène des acheteurs. Commission de 20 %, versement PayPal ou Wise dès 20 $, identité vérifiée avant le premier versement. BODACC et BOAMP ont déjà une dizaine d'outils chacun. Prochaine étape : trouver un sujet demandé et peu servi, avant de demander un compte."
+ },
+ {
+  "id": "service-audit",
+  "nom": "Audit simple de site web pour petites entreprises, livré par les agents",
+  "statut": "idee",
+  "potentiel": 4, "probabilite": 2, "autonomie": 2, "effort": 3,
+  "note": "Demande un canal de prospection. ComeUp est écarté : le compte est strictement personnel."
+ },
+ {
+  "id": "guide-affiliation",
+  "nom": "Site comparatif spécialisé, avec affiliation déclarée",
+  "statut": "idee",
+  "potentiel": 3, "probabilite": 1, "autonomie": 4, "effort": 4,
+  "note": "Dépend de Google : un site neuf n'a reçu que 17 visites en une semaine dans le projet précédent."
+ },
+ {
+  "id": "modeles-numeriques",
+  "nom": "Modèles et tableurs génériques",
+  "statut": "arretee",
+  "potentiel": 3, "probabilite": 2, "autonomie": 4, "effort": 2,
+  "decision": "2026-12-22 : modèles gratuits déjà nombreux (artisans, Airbnb, micro-entreprise)"
+ }
+]
