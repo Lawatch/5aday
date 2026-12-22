@@ -22,6 +22,7 @@ La base est le prix payé par le client, commission comprise. Chaque montant est
 
 ## Ce qui reste incertain
 - Décret n° 2026-1213 du 18 décembre 2026 et fiches pratiques de l'Urssaf : lus seulement à travers des articles.
+  Légifrance et l'Urssaf refusent la lecture automatique, même une fois autorisés dans l'environnement.
   C'est le cas de la base avant commission, du contenu du taux, de l'arrondi, du critère d'encaissement par la plateforme,
   des plateformes volontaires et du délai des nouveaux inscrits.
   Sources : [Micropedia](https://www.micropedia.fr/actualites/prelevement-cotisations-plateformes),
@@ -42,6 +43,6 @@ Convient à ce test, pas à un service payant : il faudrait alors changer d'héb
 Mesure : [GoatCounter](https://www.goatcounter.com/), gratuit pour un usage raisonnable et sans cookie. Il compte les visites et les clics sur le bouton d'intérêt.
 
 1. Mettre le code GoatCounter dans `COMPTEUR`, dans `index.html`. Tant qu'il est vide, le bouton d'intérêt reste masqué.
-2. Settings > Pages > Deploy from a branch, dossier racine.
+2. Settings > Pages > Deploy from a branch, branche `claude/project-thread-ndfkdf`, dossier `/ (root)`.
 3. Adresse attendue : `https://lawatch.github.io/5aday/projets/calcul-precompte/`
 4. Vérifier que les mentions légales de l'éditeur sont en règle avant de faire connaître la page.
