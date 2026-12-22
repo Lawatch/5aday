@@ -27,13 +27,26 @@ const fichier=path.join(__dirname,'index.html');
  assert(await p.isVisible('#alerte'));
  assert(!await p.isVisible('#interet'),'bouton masqué sans compteur');
  assert(await p.evaluate(()=>document.documentElement.scrollWidth)<=375,'défilement horizontal');
- // Avec un compteur, le clic doit envoyer un seul événement.
- const q=await b.newPage();
- await q.route('https://gc.zgo.at/count.js',r=>r.fulfill({contentType:'text/javascript',body:'window.goatcounter={count:v=>(window.recu=window.recu||[]).push(v)}'}));
- await q.route('http://test.local/',r=>r.fulfill({contentType:'text/html; charset=utf-8',body:fs.readFileSync(fichier,'utf8').replace(/const COMPTEUR='[^']*'/,"const COMPTEUR='essai'")}));
- await q.goto('http://test.local/');await q.click('#oui');
- const recu=await q.evaluate(()=>window.recu);
- assert.strictEqual(recu.length,1);assert.strictEqual(recu[0].event,true);assert(await q.isDisabled('#oui'));
+ // En ligne, le clic, la visite et la première saisie sont comptés une fois chacun. Si le compteur tombe, le bouton reste masqué.
+ const ouvrir=async ok=>{
+  const c=await b.newContext(),q=await c.newPage(),recu=[];
+  await c.addInitScript(()=>Object.defineProperty(navigator,'webdriver',{get:()=>false}));
+  await c.route('**/*',r=>{
+   const u=new URL(r.request().url());
+   if(u.hostname==='abacus.jasoncameron.dev'){recu.push(u.pathname.split('/').pop());return ok?r.fulfill({json:{value:1},headers:{'access-control-allow-origin':'*'}}):r.abort()}
+   const js=u.pathname.endsWith('.js');
+   return r.fulfill({contentType:(js?'text/javascript':'text/html')+'; charset=utf-8',body:fs.readFileSync(js?path.join(__dirname,'../mesure.js'):fichier)});
+  });
+  await q.goto('https://lawatch.github.io/5aday/projets/calcul-precompte/');
+  return {q,recu};
+ };
+ const {q,recu}=await ouvrir(true);
+ await q.click('#oui');await q.waitForFunction(()=>document.getElementById('merci').textContent.startsWith('Merci'));
+ await q.fill('#ca','50');await q.fill('#ca','60');
+ assert.deepStrictEqual(recu.sort(),['calcul-precompte-interet','calcul-precompte-usage','calcul-precompte-visite']);
+ assert(await q.isDisabled('#oui'));
+ const panne=await ouvrir(false);await panne.q.evaluate(()=>visiteMesuree);
+ assert(!await panne.q.isVisible('#interet'));
  assert.deepStrictEqual(err,[]);
  await b.close();console.log('Tous les tests passent');
 })().catch(e=>{console.error(e);process.exit(1)});
