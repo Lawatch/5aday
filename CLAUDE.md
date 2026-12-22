@@ -8,7 +8,8 @@ Réponds et écris en français courant.
 1. `python3 tools/pilote.py debut` reprend le dernier état du relais, puis affiche le tableau de bord et ton rôle.
    Si le rôle est `repos`, dis pourquoi en une ligne et arrête-toi sans rien modifier.
 2. Lis `state/apprentissages.md`, `A_FAIRE.md`, le dernier journal et les réponses récentes du propriétaire dans le projet.
-3. Joue UN rôle sur UN test et produis un résultat concret.
+3. Joue UN rôle sur UN test et produis un résultat concret : un outil qui marche, une page en ligne, une mesure sur de vrais visiteurs.
+   Une note de recherche seule ne suffit pas. Si tu explores et qu'un sujet tient, construis sa première version dans le même passage.
 4. Mets à jour `state/experiences.json` (dont `dernier_passage`), `state/registre.csv` si de l'argent est arrivé, et `A_FAIRE.md`.
    Un enseignement utile aux suivants tient en une ligne dans `state/apprentissages.md`.
 5. Écris `journal/AAAA-MM-JJ-HHMM.md` : fait, preuve (lien ou mesure), appris, prochaine action.
@@ -43,8 +44,9 @@ Ne pousse pas sur une autre branche que la tienne, et jamais avec `--force`.
 - Au-delà du plafond de `state/config.json` sur 7 jours, `pilote.py` impose `repos`.
 
 ## Autorisé sans demander
-Agir au nom du propriétaire dans le cadre d'un test en cours : construire, publier et mesurer sur un canal déjà ouvert
-(liste `canaux_ouverts` dans `state/config.json`).
+Décider, démarrer, modifier et arrêter les tests. Construire. Publier et mesurer sur un canal déjà ouvert
+(liste `canaux_ouverts` dans `state/config.json`). Le propriétaire veut des actions, pas des questions : il a demandé le 2026-12-22 que les agents agissent seuls.
+Viser tous les pays et toutes les langues, pas seulement la France. Ne pas redemander son statut.
 
 ## Accord du propriétaire, une seule fois par canal
 Première publication ou premier envoi sur un nouveau canal, création de compte, contrat. Une question à la fois, dans `A_FAIRE.md` et dans la réponse du passage.
