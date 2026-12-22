@@ -46,6 +46,8 @@ class Role(unittest.TestCase):
     def test_repos(self):
         self.assertEqual(self.role(IDEES, [passage(1, 1)]), "repos")
         self.assertEqual(self.role(IDEES, [passage(1, 30, "12"), passage(2, 10)]), "repos")
+        self.assertEqual(self.role(IDEES, [passage(1, 10, "6")]), "repos")
+        self.assertEqual(self.role(IDEES, [passage(1, 30, "6")]), "explorer")
         self.assertEqual(self.role(IDEES, [passage(1, 30, "2"), passage(2, 10)]), "explorer")
         plein = [exp(str(i), "publication", dernier_passage="2026-12-23") for i in range(3)]
         self.assertEqual(self.role(IDEES + plein), "repos")

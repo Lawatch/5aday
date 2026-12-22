@@ -46,7 +46,7 @@ Ne pousse sur aucune autre branche, et jamais avec `--force`.
 ## Consommation
 - Un passage = un rôle, une étape courte. Pas de sous-agents. Six recherches web au maximum.
 - Rien d'utile à faire : une ligne, puis arrêt. Ne pas recompter un chiffre qui n'a pas bougé.
-- Au-delà du plafond de `state/config.json` sur 7 jours, `pilote.py` impose `repos`.
+- Au-delà du plafond de `state/config.json` sur 7 jours, ou de deux septièmes de ce plafond sur 24 h, `pilote.py` impose `repos`.
 
 ## Ne jamais attendre
 - Un site refusé par le réseau, un compte manquant ou une réponse absente ne bloque pas le passage. Ne pose pas de question,
@@ -54,7 +54,6 @@ Ne pousse sur aucune autre branche, et jamais avec `--force`.
 - Note l'obstacle dans `state/obstacles.md`, une ligne. S'il bloque au moins trois pistes, et seulement alors, le bilan
   de la semaine le remonte en une seule demande groupée.
 - Mesure d'audience : inclure `projets/mesure.js` dans chaque page. Aucun compte à créer.
-
 - Après chaque nouvelle page, la signaler à Bing par IndexNow (`api.indexnow.org`, clé publique à placer dans le dépôt au premier usage).
 
 ## Améliorer la machine

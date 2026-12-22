@@ -43,9 +43,9 @@ def horodatage(p):
     return dt.datetime.strptime(p["date_utc"], FORMAT).replace(tzinfo=dt.timezone.utc)
 
 
-def conso_7j(passages, maintenant):
-    """Coût mesuré sur 7 jours. Un passage sans mesure compte pour la moyenne des autres."""
-    recents = [p for p in passages if maintenant - horodatage(p) < dt.timedelta(days=7)]
+def conso(passages, maintenant, jours=7):
+    """Coût mesuré sur les derniers jours. Un passage sans mesure compte pour la moyenne des autres."""
+    recents = [p for p in passages if maintenant - horodatage(p) < dt.timedelta(days=jours)]
     mesures = [float(p["cout_eq_usd"]) for p in passages if p["cout_eq_usd"]]
     moyenne = sum(mesures) / len(mesures) if mesures else 0
     return sum(float(p["cout_eq_usd"]) if p["cout_eq_usd"] else moyenne for p in recents)
@@ -102,8 +102,11 @@ def choisir_role(cfg, exps, passages, maintenant, dernier_bilan=None):
         ecart = maintenant - horodatage(passages[-1])
         if ecart < dt.timedelta(hours=cfg["ecart_min_heures"]):
             return "repos", "un passage a eu lieu il y a moins de %s h" % cfg["ecart_min_heures"]
-    if conso_7j(passages, maintenant) >= cfg["plafond_7j_eq_usd"]:
+    if conso(passages, maintenant) >= cfg["plafond_7j_eq_usd"]:
         return "repos", "plafond de consommation atteint sur 7 jours"
+    # Lissage : au plus deux jours de budget moyen par 24 h, pour ne pas vider la semaine d'un coup.
+    if conso(passages, maintenant, 1) >= cfg["plafond_7j_eq_usd"] * 2 / 7:
+        return "repos", "budget des dernières 24 h utilisé"
     actifs = [e for e in exps if e["statut"] in ACTIFS]
     echus = [e for e in actifs if dt.date.fromisoformat(e["echeance"]) <= jour]
     if echus:
@@ -177,7 +180,7 @@ def tableau():
     maintenant = dt.datetime.now(dt.timezone.utc)
     bilans = sorted(p.stem for p in (RACINE / "bilans").glob("20*.md"))
     print(f"Encaissé : {sum(float(r['montant_eur']) for r in registre):.2f} EUR")
-    print(f"Consommation sur 7 jours : {conso_7j(passages, maintenant):.2f} / {cfg['plafond_7j_eq_usd']} (équivalent $)")
+    print(f"Consommation sur 7 jours : {conso(passages, maintenant):.2f} / {cfg['plafond_7j_eq_usd']} (équivalent $)")
     for e in sorted(exps, key=score, reverse=True):
         print(f"{score(e):5.1f}  {e['statut']:<12} {e['id']}  [{e.get('famille', '?')}]  {e.get('echeance', '')}")
     print("Rôle du passage : %s -> %s" % choisir_role(
