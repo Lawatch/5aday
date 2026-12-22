@@ -13,3 +13,4 @@
 - 2026-12-22 : pour chiffrer la demande d'un sujet, lire avec WebFetch `https://api.apify.com/v2/store?search=<sujet>&limit=20` : utilisateurs sur 30 jours, exécutions et prix de chaque outil concurrent. « 2 utilisateurs » veut dire personne.
 - 2026-12-22 : tester un outil Apify en local avec `ACTOR_TEST_PAY_PER_EVENT=1` montre les erreurs de facturation. Chaque événement y coûte 1 $ fictif, donc prévoir un plafond élevé.
 - 2026-12-22 : IndexNow fonctionne. La clé publique est le nom du fichier .txt à la racine du dépôt : `curl "https://api.indexnow.org/indexnow?url=<page>&key=<clé>&keyLocation=https://lawatch.github.io/5aday/<clé>.txt"` (202 = reçu).
+- 2026-12-22 : pour trouver une demande fraîche, compter les tickets GitHub sur une panne récente : `gh api -X GET search/issues -f q='"<mot>" is:issue created:2026-12-02..2026-12-22'`. Lire les titres, car beaucoup de tickets viennent d'agents.

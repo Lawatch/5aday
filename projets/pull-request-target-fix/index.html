@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fix workflows blocked on pull_request_target</title>
+<meta name="description" content="GitHub blocks pull_request_target in public repositories since December 2, 2026. Enter a repository: see which workflows stopped, which are safe to re-allow, and get the fix for each.">
+<link rel="canonical" href="https://lawatch.github.io/5aday/projets/pull-request-target-fix/">
+<style>
+:root{color-scheme:light dark;--f:#fff;--p:#f1f4f9;--t:#182030;--s:#566176;--b:#8590a5;--a:#1d4fa8;--i:#fff}
+@media (prefers-color-scheme:dark){:root{--f:#131823;--p:#1c2331;--t:#e8ecf4;--s:#a5afc2;--b:#6c778d;--a:#9dbdf8;--i:#131823}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--f);color:var(--t);font:17px/1.55 system-ui,sans-serif}
+main{max-width:46rem;margin:auto;padding:1.5rem 16px 4rem}
+h1{font-size:1.8rem;line-height:1.2;text-wrap:balance;margin:.5rem 0}
+h2{font-size:1.25rem;margin:2.5rem 0 .5rem}
+h3{font-size:1.05rem;margin:0;overflow-wrap:anywhere}
+a{color:var(--a)}
+label{display:grid;gap:.3rem}
+.row{display:grid;grid-template-columns:1fr auto;gap:.6rem;align-items:end;margin:1.5rem 0 .5rem}
+input,textarea{font:inherit;color:inherit;background:var(--f);border:1px solid var(--b);border-radius:6px;padding:.6rem;width:100%;min-width:0}
+textarea,pre{font:14px/1.5 ui-monospace,monospace}
+:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+button{font:inherit;font-weight:600;background:var(--a);color:var(--i);border:0;border-radius:6px;padding:.7rem 1rem;cursor:pointer}
+button.copy{font-size:.9rem;padding:.35rem .7rem;margin:.6rem 0 0}
+button:disabled{opacity:.6;cursor:default}
+#status{min-height:1.6em}
+article{border-top:1px solid var(--b);padding:1rem 0}
+article p.v{margin:.1rem 0 .4rem;font-weight:600}
+article ul{margin:.3rem 0;padding-left:1.2rem}
+article li{overflow-wrap:anywhere}
+pre{background:var(--p);border-radius:6px;padding:.8rem;overflow-x:auto;margin:.4rem 0}
+summary{cursor:pointer}
+#interest{background:var(--p);border-radius:10px;padding:1rem;margin-top:2.5rem}
+#interest p{margin:0 0 .8rem}
+</style></head><body><main>
+<h1>Fix workflows blocked on pull_request_target</h1>
+<p>Since December 2, 2026, GitHub <a href="https://blog.github.com/changelog/2026-12-02-github-actions-will-block-pull-request-target-by-default-in-affected-public-repo/">blocks this trigger by default</a> in public repositories. Enter a repository to see which workflows stopped and how to fix each one.</p>
+
+<form id="form"><div class="row">
+<label>Public repository<input id="repo" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="owner/name"></label>
+<button>Check</button></div></form>
+<details id="paste"><summary>Or paste one workflow file</summary>
+<p><label>Workflow, in YAML<textarea id="yaml" rows="9" spellcheck="false"></textarea></label></p>
+<button id="one" type="button">Check this file</button></details>
+<p id="status" role="status"></p>
+<div id="results"></div>
+<noscript><p>This check needs JavaScript.</p></noscript>
+
+<section id="interest">
+<p>Would you pay for ready-to-merge pull requests across a whole organization? This does not exist yet. One click tells us to build it; we collect no name or email.</p>
+<button id="want" type="button">I would pay for that</button>
+</section>
+
+<h2>How it decides</h2>
+<ul>
+<li>Code from the pull request, next to a secret or a write token: split it, never re-allow it.</li>
+<li>No secret and no write permission: use <code>pull_request</code>.</li>
+<li>Only labels or comments, without the pull request code: re-allow that one file with an <a href="https://docs.github.com/en/rest/actions/policies">Actions policy</a>.</li>
+</ul>
+<p>It reads the text of the file, not what third-party actions do. Review each change before you merge it. A file you paste stays in your browser. For a repository, your browser asks GitHub directly.</p>
+<p>The <a href="https://github.com/lawatch/5aday/tree/claude/project-thread-asho8n/projets/pull-request-target-fix">source code</a> includes an action that finds the pull request behind a <code>workflow_run</code>, forks included. <a href="https://github.com/lawatch/5aday/issues/new?title=pull-request-target-fix%3A%20">Report a wrong answer</a>.</p>
+</main>
+<script src="../mesure.js" data-test="prt-fix"></script>
+<script src="fix.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e};
+function block(title,text){
+ const d=document.createDocumentFragment(),b=el('button','Copy','copy');b.type='button';
+ b.onclick=async()=>{try{await navigator.clipboard.writeText(text);b.textContent='Copied';mesurer('copie')}catch{b.textContent='Select the text to copy it'}};
+ const p=el('pre',text);p.tabIndex=0;d.append(b,' ',el('strong',title),p);return d;
+}
+function show(list){
+ $('results').replaceChildren(...list.map(r=>{
+  const a=el('article'),u=el('ul');
+  u.append(...r.why.map(w=>el('li',w)));
+  a.append(el('h3',r.name),el('p',r.title,'v'),u);
+  for(const f of r.files)a.append(block('.github/workflows/'+f.name,f.text));
+  if(r.command)a.append(block('Command that re-allows this file',r.command));
+  return a;
+ }));
+}
+async function get(url){
+ const r=await fetch(url);
+ if(r.ok)return r;
+ if(r.status===404)throw Error('No workflow folder found. Check the name; private repositories are not affected.');
+ if(r.status===403||r.status===429)throw Error('GitHub limits checks to about 60 requests per hour. Try later, or paste the file.');
+ throw Error('GitHub answered with error '+r.status+'. Try again, or paste the file.');
+}
+async function checkRepo(){
+ const m=$('repo').value.trim().match(/^(?:https?:\/\/github\.com\/)?([\w.-]+)\/([\w.-]+?)(?:\.git)?(?:\/.*)?$/);
+ $('results').replaceChildren();
+ if(!m){$('status').textContent='Write it as owner/name.';return}
+ const repo=m[1]+'/'+m[2];
+ $('status').textContent='Reading the workflows…';
+ try{
+  const files=(await (await get('https://api.github.com/repos/'+repo+'/contents/.github/workflows')).json()).filter(f=>/\.ya?ml$/.test(f.name));
+  const all=await Promise.all(files.map(async f=>diagnose(await (await get(f.download_url)).text(),{name:f.name,repo})));
+  const hit=all.filter(r=>r.verdict!=='ok');
+  $('status').textContent=hit.length?hit.length+' of '+all.length+' workflows use pull_request_target.':'None of the '+all.length+' workflows use pull_request_target.';
+  show(hit);
+  history.replaceState(null,'','?repo='+repo);
+  mesurer('depot');
+ }catch(e){$('status').textContent=e instanceof TypeError?'GitHub could not be reached. Try again, or paste the file.':e.message}
+}
+$('form').onsubmit=e=>{e.preventDefault();checkRepo()};
+$('one').onclick=()=>{
+ const t=$('yaml').value;
+ if(!t.trim()){$('status').textContent='Paste a workflow first.';return}
+ $('status').textContent='';show([diagnose(t)]);mesurer('fichier');
+};
+$('want').onclick=async e=>{e.target.disabled=true;e.target.textContent=await mesurer('interet')?'Thank you, noted':'Could not be sent'};
+const asked=new URLSearchParams(location.search).get('repo');
+if(asked){$('repo').value=asked;checkRepo()}
+</script></body></html>
