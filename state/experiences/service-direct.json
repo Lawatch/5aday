@@ -1,0 +1,28 @@
+{
+ "id": "service-direct",
+ "famille": "services",
+ "compte": "commun",
+ "nom": "Correction du site anglais de petits fabricants français, vendue par e-mail avec une page déjà corrigée",
+ "statut": "publication",
+ "potentiel": 3,
+ "probabilite": 2,
+ "autonomie": 4,
+ "effort": 2,
+ "hypothese": "Un petit fabricant qui vend à l'étranger paie un prix fixe pour corriger son site anglais quand on lui montre ses propres phrases fautives et leur correction",
+ "mesure": "E-mails envoyés, réponses humaines, commandes acceptées, argent encaissé",
+ "seuil": "6 e-mails envoyés, 2 réponses humaines et 1 commande à 240 EUR",
+ "critere_arret": "Aucune réponse humaine après 6 e-mails et une relance, ou aucune commande le 2027-01-12 : arrêt ou un seul pivot de problème",
+ "canal": "E-mail personnalisé à l'adresse professionnelle publiée sur le site, après l'appui du propriétaire. Pays où l'on peut écrire à une entreprise sans accord préalable : la France d'abord",
+ "encaissement": "L'entreprise paie 240 EUR après livraison et validation, sur le compte unique, à ouvrir à la première commande",
+ "debut": "2026-12-22",
+ "echeance": "2027-01-12",
+ "dernier_passage": "2026-12-22",
+ "envois": 0,
+ "reponses": 0,
+ "comparaison": [
+  "Site anglais ou français mal traduit : preuve visible par le client en une minute, travail livrable entièrement par un agent, payeur évident (l'entreprise qui exporte). Retenu",
+  "Automatisation GitHub bloquée depuis le 2 décembre : preuve nette, mais les équipes touchées sont des développeurs qui corrigent seuls. Écarté",
+  "Document obligatoire absent : demande un avis juridique que les agents ne peuvent pas garantir, et vend de la peur. Écarté"
+ ],
+ "note": "Trois prospects français trouvés, dont deux avec une adresse publiée et un avec un formulaire seulement. Une boutique allemande au site français très fautif a été écartée à cause des règles allemandes sur la prospection. Noms et textes gardés hors du dépôt, dans le fil du passage. Offre : pages de service, menus et 60 fiches produits au plus, livrés en tableau avant/après."
+}
