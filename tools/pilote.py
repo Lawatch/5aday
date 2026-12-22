@@ -19,6 +19,7 @@ NOTES = ("potentiel", "probabilite", "autonomie", "effort")
 STATUTS = {"idee", "construction", "publication", "gagnante", "arretee"}
 ACTIFS = {"construction", "publication"}
 FICHE = ("hypothese", "mesure", "seuil", "critere_arret", "canal", "encaissement", "debut", "echeance")
+COMPTES = {"aucun", "commun"}  # "commun" : le compte d'encaissement unique, partagé par tous les tests
 FORMAT = "%Y-%m-%dT%H:%MZ"
 
 
@@ -64,10 +65,15 @@ def controler(cfg, exps, registre, passages):
             manque = [k for k in FICHE if not e.get(k)]
             if manque:
                 err.append(f"{i} : manque {', '.join(manque)}")
+            elif e.get("compte") not in COMPTES:
+                err.append(f"{i} : compte doit valoir aucun ou commun, jamais un compte par site")
             else:
                 duree = dt.date.fromisoformat(e["echeance"]) - dt.date.fromisoformat(e["debut"])
                 if not 0 < duree.days <= cfg["duree_max_jours"]:
                     err.append(f"{i} : durée invalide")
+    familles = [e.get("famille") for e in exps if e.get("statut") in ACTIFS]
+    for f in sorted({str(f) for f in familles if not f or familles.count(f) > 2}):
+        err.append(f"famille {f} : à renseigner, et deux tests actifs au maximum par famille")
     if sum(e.get("statut") in ACTIFS for e in exps) > cfg["max_actifs"]:
         err.append("trop de tests actifs")
     for r in registre:
@@ -105,18 +111,21 @@ def choisir_role(cfg, exps, passages, maintenant, dernier_bilan=None):
     premier = horodatage(passages[0]).date() if passages else jour
     if (jour - (dernier_bilan or premier)).days >= 7:
         return "bilan", "bilan de la semaine"
-    idees = sorted((e for e in exps if e["statut"] == "idee"), key=score, reverse=True)
-    if len(idees) < 3:
-        return "explorer", "ajouter des idées sourcées"
+    idees = sorted((e for e in exps if e["statut"] == "idee" and not e.get("bloque_par")), key=score, reverse=True)
     # Le test libre le moins récemment travaillé passe en premier, une fois par jour au plus.
-    libres = sorted((e for e in actifs if not e.get("bloque_par")), key=lambda e: e.get("dernier_passage", ""))
-    if libres and libres[0].get("dernier_passage", "") < jour.isoformat():
+    libres = sorted((e for e in actifs if not e.get("bloque_par") and e.get("dernier_passage", "") < jour.isoformat()),
+                    key=lambda e: e.get("dernier_passage", ""))
+    explorer = None
+    if len(idees) < cfg["idees_min"]:
+        explorer = "explorer", "ajouter au moins 3 idées de familles nouvelles, puis construire la meilleure"
+    elif len(actifs) < cfg["max_actifs"]:
+        explorer = "explorer", f"{idees[0]['id']} : prouver la demande et le canal, puis construire ou arrêter"
+    # Alternance : un passage sur deux ouvre de nouvelles pistes, l'autre fait avancer les tests en cours.
+    vient_d_explorer = bool(passages) and passages[-1].get("role") == "explorer"
+    if libres and (vient_d_explorer or not explorer):
         e = libres[0]
         return ("construire" if e["statut"] == "construction" else "publier"), e["id"]
-    idees = [e for e in idees if not e.get("bloque_par")]
-    if idees and len(actifs) < cfg["max_actifs"]:
-        return "explorer", f"{idees[0]['id']} : prouver la demande et le canal, puis démarrer le test ou l'arrêter"
-    return "repos", "tous les tests ont déjà avancé aujourd'hui ou attendent"
+    return explorer or ("repos", "tous les tests ont déjà avancé aujourd'hui ou attendent")
 
 
 def git(*args, ok=True):
@@ -170,7 +179,7 @@ def tableau():
     print(f"Encaissé : {sum(float(r['montant_eur']) for r in registre):.2f} EUR")
     print(f"Consommation sur 7 jours : {conso_7j(passages, maintenant):.2f} / {cfg['plafond_7j_eq_usd']} (équivalent $)")
     for e in sorted(exps, key=score, reverse=True):
-        print(f"{score(e):5.1f}  {e['statut']:<12} {e['id']}  {e.get('echeance', '')}")
+        print(f"{score(e):5.1f}  {e['statut']:<12} {e['id']}  [{e.get('famille', '?')}]  {e.get('echeance', '')}")
     print("Rôle du passage : %s -> %s" % choisir_role(
         cfg, exps, passages, maintenant, dt.date.fromisoformat(bilans[-1]) if bilans else None))
 

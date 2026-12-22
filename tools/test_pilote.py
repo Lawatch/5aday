@@ -10,13 +10,15 @@ sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import pilote as p
 
 T = dt.datetime(2026, 12, 23, 18, 0, tzinfo=dt.timezone.utc)
-CFG = dict(statut_legal_ok=True, max_actifs=3, duree_max_jours=21, ecart_min_heures=3, plafond_7j_eq_usd=20)
+CFG = dict(statut_legal_ok=True, max_actifs=3, duree_max_jours=21, ecart_min_heures=3, plafond_7j_eq_usd=20,
+           idees_min=3)
 
 
 def exp(i, statut="idee", **k):
     e = dict(id=i, statut=statut, potentiel=3, probabilite=3, autonomie=3, effort=3)
     if statut in p.ACTIFS:
-        e.update({c: "x" for c in p.FICHE}, debut="2026-12-20", echeance="2027-01-05")
+        e.update({c: "x" for c in p.FICHE}, debut="2026-12-20", echeance="2027-01-05",
+                 compte="aucun", famille=i)
     return {**e, **k}
 
 
@@ -33,11 +35,13 @@ class Role(unittest.TestCase):
 
     def test_priorites(self):
         actif = exp("x", "publication")
+        apres = [dict(passage(1, 5), role="explorer")]
         self.assertEqual(self.role(IDEES + [exp("x", "publication", echeance="2026-12-23")]), "arbitrer")
-        self.assertEqual(self.role(IDEES + [actif]), "publier")
-        self.assertEqual(self.role(IDEES + [exp("x", "construction")]), "construire")
+        self.assertEqual(self.role(IDEES + [actif], apres), "publier")
+        self.assertEqual(self.role(IDEES + [exp("x", "construction")], apres), "construire")
+        self.assertEqual(self.role(IDEES + [actif], [dict(passage(1, 5), role="publier")]), "explorer")
         self.assertEqual(self.role(IDEES[:2] + [actif]), "explorer")
-        self.assertEqual(self.role(IDEES + [exp("x", "publication", bloque_par="fil")]), "explorer")
+        self.assertEqual(self.role(IDEES + [exp("x", "publication", bloque_par="fil")], apres), "explorer")
 
     def test_repos(self):
         self.assertEqual(self.role(IDEES, [passage(1, 1)]), "repos")
@@ -62,6 +66,9 @@ class Controle(unittest.TestCase):
         self.assertTrue(p.controler(CFG, [exp("x", "construction", echeance="2027-03-01")], [], []))
         self.assertTrue(p.controler(CFG, [exp(str(i), "construction") for i in range(4)], [], []))
         self.assertTrue(p.controler(CFG, IDEES, [], [passage(2, 5)]))
+        self.assertTrue(p.controler(CFG, [exp("x", "construction", compte="dedie")], [], []))
+        self.assertTrue(p.controler(CFG, [exp(str(i), "construction", famille="web") for i in range(3)], [], []))
+        self.assertEqual(p.controler(CFG, [exp(str(i), "construction") for i in range(3)], [], []), [])
 
 
 class Relais(unittest.TestCase):

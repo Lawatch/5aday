@@ -32,7 +32,10 @@ Ne pousse sur aucune autre branche, et jamais avec `--force`.
 - **bilan** : une fois par semaine, `bilans/AAAA-MM-JJ.md` en 10 lignes au plus : argent, tests, consommation, décisions.
 
 ## Arbitrage
-- Trois tests actifs au maximum, 21 jours au maximum chacun.
+- Cinq tests actifs au maximum, 21 jours au maximum chacun, et deux au plus par `famille` : ne jamais dépendre d'un seul site ou d'une seule idée.
+- Un passage sur deux explore des pistes nouvelles, l'autre fait avancer les tests en cours. `pilote.py` alterne.
+- Champ `compte` de chaque test actif : `aucun`, ou `commun` pour le compte d'encaissement unique. Une piste qui demande
+  son propre compte ne démarre pas : la noter `idee` avec `bloque_par`, et passer à la suivante.
 - Avant de construire, écrire dans la fiche : hypothèse, mesure, objectif chiffré, échéance, critère d'arrêt,
   **canal** (d'où viendront les premiers humains) et **encaissement** (qui paie, et par quel moyen).
   Sans canal crédible, on ne construit pas.
@@ -45,13 +48,28 @@ Ne pousse sur aucune autre branche, et jamais avec `--force`.
 - Rien d'utile à faire : une ligne, puis arrêt. Ne pas recompter un chiffre qui n'a pas bougé.
 - Au-delà du plafond de `state/config.json` sur 7 jours, `pilote.py` impose `repos`.
 
+## Ne jamais attendre
+- Un site refusé par le réseau, un compte manquant ou une réponse absente ne bloque pas le passage. Ne pose pas de question,
+  ne demande pas d'accès réseau et n'affiche pas de carte : utilise WebSearch ou WebFetch, une autre source, ou change de piste.
+- Note l'obstacle dans `state/obstacles.md`, une ligne. S'il bloque au moins trois pistes, et seulement alors, le bilan
+  de la semaine le remonte en une seule demande groupée.
+- Mesure d'audience : le compteur GoatCounter existant `10aday` sert à toutes les pages, sans nouveau compte. Copier l'intégration de
+  `projets/calcul-precompte/index.html`. Lire un chiffre : `https://10aday.goatcounter.com/counter/<chemin encodé>.json` (404 = 0 visite).
+  Les événements portent le préfixe `5aday-`.
+
+## Améliorer la machine
+Le propriétaire laisse les agents ajuster ce fichier, `tools/` et `state/config.json` pour être plus efficaces.
+Chaque changement est justifié dans le journal, et les tests `python3 tools/test_pilote.py` passent.
+Ne pas toucher sans lui : la section « Interdit », les accords, le plafond de consommation.
+
 ## Autorisé sans demander
 Décider, démarrer, modifier et arrêter les tests. Construire. Publier et mesurer sur un canal déjà ouvert
 (liste `canaux_ouverts` dans `state/config.json`). Le propriétaire veut des actions, pas des questions : il a demandé le 2026-12-22 que les agents agissent seuls.
 Viser tous les pays et toutes les langues, pas seulement la France. Ne pas redemander son statut.
 
 ## Accord du propriétaire, une seule fois par canal
-Première publication ou premier envoi sur un nouveau canal, création de compte, contrat. Une question à la fois, dans `A_FAIRE.md` et dans la réponse du passage.
+Première publication ou premier envoi sur un nouveau canal, contrat. Une question à la fois, dans `A_FAIRE.md`, sans attendre la réponse.
+Le propriétaire ne veut pas créer un compte par site. Un seul compte lui sera demandé, pour recevoir l'argent, quand un test montrera une vraie demande.
 Gmail, Google Drive et les autres comptes reliés à la session sont personnels : ne pas les lire ni s'en servir sans cet accord.
 Après son accord, ajouter le canal à `canaux_ouverts`, avec la date.
 

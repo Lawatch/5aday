@@ -10,18 +10,22 @@
   "critere_arret": "Objectif manqué le 2027-01-12 : arrêt ou un seul pivot",
   "canal": "À confirmer avant publication : recherche web et communautés de micro-entrepreneurs, avec l'accord du propriétaire",
   "encaissement": "Aucun pendant ce test : il mesure la demande",
-  "debut": "2026-12-22", "echeance": "2027-01-12", "dernier_passage": "2026-12-22"
+  "debut": "2026-12-22", "echeance": "2027-01-12", "dernier_passage": "2026-12-22",
+  "famille": "calculateurs web", "compte": "aucun"
  },
  {
   "id": "outils-donnees-apify",
+  "famille": "places de marché de données",
   "nom": "Outils de données vendus à l'usage sur l'Apify Store",
   "statut": "idee",
   "potentiel": 4, "probabilite": 2, "autonomie": 4, "effort": 3,
   "sources": ["https://docs.apify.com/actors/publishing/monetize.md", "https://docs.apify.com/actors/publishing/monetize/monthly-payouts.md", "https://blog.apify.com/building-98-actors-on-apify-store/"],
+  "bloque_par": "Demande un compte Apify, donc pas prioritaire",
   "note": "La place de marché amène des acheteurs. Commission de 20 %, versement PayPal ou Wise dès 20 $, identité vérifiée avant le premier versement. BODACC et BOAMP ont déjà une dizaine d'outils chacun. Prochaine étape : trouver un sujet demandé et peu servi, avant de demander un compte."
  },
  {
   "id": "service-audit",
+  "famille": "services",
   "nom": "Audit simple de site web pour petites entreprises, livré par les agents",
   "statut": "idee",
   "potentiel": 4, "probabilite": 2, "autonomie": 2, "effort": 3,
@@ -29,6 +33,7 @@
  },
  {
   "id": "guide-affiliation",
+  "famille": "contenu et affiliation",
   "nom": "Site comparatif spécialisé, avec affiliation déclarée",
   "statut": "idee",
   "potentiel": 3, "probabilite": 1, "autonomie": 4, "effort": 4,
@@ -36,6 +41,7 @@
  },
  {
   "id": "modeles-numeriques",
+  "famille": "modèles",
   "nom": "Modèles et tableurs génériques",
   "statut": "arretee",
   "potentiel": 3, "probabilite": 2, "autonomie": 4, "effort": 2,
