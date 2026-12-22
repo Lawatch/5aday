@@ -43,6 +43,6 @@ Convient à ce test, pas à un service payant : il faudrait alors changer d'héb
 Mesure : [GoatCounter](https://www.goatcounter.com/), gratuit pour un usage raisonnable et sans cookie. Il compte les visites et les clics sur le bouton d'intérêt.
 
 1. Mettre le code GoatCounter dans `COMPTEUR`, dans `index.html`. Tant qu'il est vide, le bouton d'intérêt reste masqué.
-2. Settings > Pages > Deploy from a branch, branche `claude/project-thread-ndfkdf`, dossier `/ (root)`.
+2. Settings > Pages > Deploy from a branch, branche par défaut du dépôt, dossier `/ (root)`.
 3. Adresse attendue : `https://lawatch.github.io/5aday/projets/calcul-precompte/`
 4. Vérifier que les mentions légales de l'éditeur sont en règle avant de faire connaître la page.
