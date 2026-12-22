@@ -1,0 +1,57 @@
+{
+  "title": "Visa sponsor registers",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "companies": {
+      "title": "Companies to check",
+      "type": "array",
+      "description": "Employer names, or Dutch KvK numbers. Each one is looked up in every selected country. Leave empty to search the registers with the filters below.",
+      "editor": "stringList",
+      "prefill": ["Booking.com", "Google", "Zurich Insurance"]
+    },
+    "countries": {
+      "title": "Countries",
+      "type": "array",
+      "description": "Registers to use. Fewer countries make a faster run.",
+      "editor": "select",
+      "items": { "type": "string", "enum": ["GB", "NL", "IE"], "enumTitles": ["United Kingdom", "Netherlands", "Ireland"] },
+      "default": ["GB", "NL", "IE"]
+    },
+    "maxMatchesPerCompany": {
+      "title": "Maximum matches per company and country",
+      "type": "integer",
+      "description": "Large groups often hold several licences.",
+      "minimum": 1,
+      "maximum": 50,
+      "default": 3
+    },
+    "keyword": {
+      "title": "Name contains",
+      "type": "string",
+      "description": "Search mode only.",
+      "editor": "textfield",
+      "sectionCaption": "Search mode (when no company is listed)"
+    },
+    "city": {
+      "title": "Town or city contains",
+      "type": "string",
+      "description": "Search mode only. Only the UK register gives a town, so this filter excludes the other countries.",
+      "editor": "textfield"
+    },
+    "route": {
+      "title": "Visa route contains",
+      "type": "string",
+      "description": "Search mode only. Example: Skilled Worker, Creative Worker, Scale-up.",
+      "editor": "textfield"
+    },
+    "maxItems": {
+      "title": "Maximum records",
+      "type": "integer",
+      "description": "Search mode only. Countries are read in the order UK, Netherlands, Ireland.",
+      "minimum": 1,
+      "maximum": 200000,
+      "default": 100
+    }
+  }
+}

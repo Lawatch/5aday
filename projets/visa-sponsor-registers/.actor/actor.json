@@ -1,0 +1,13 @@
+{
+  "actorSpecification": 1,
+  "name": "visa-sponsor-registers",
+  "title": "Visa Sponsor Checker: UK, Netherlands & Ireland",
+  "description": "Check a list of employers against the official UK, Dutch and Irish work visa registers, or search and export them.",
+  "version": "0.1",
+  "minMemoryMbytes": 512,
+  "maxMemoryMbytes": 1024,
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md",
+  "input": "./input_schema.json",
+  "storages": { "dataset": "./dataset_schema.json" }
+}

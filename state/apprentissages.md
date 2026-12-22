@@ -10,3 +10,5 @@
 - 2026-12-22 : les sites apify.com et comeup.com sont bloqués en accès direct depuis l'environnement par défaut. WebSearch et WebFetch fonctionnent.
 - 2026-12-22 : mesindependants.fr a déjà un simulateur gratuit du prélèvement des cotisations. Chercher les concurrents avec plusieurs formulations avant de construire.
 - 2026-12-22 : pour mesurer une page sans créer de compte, inclure `projets/mesure.js` (lecture expliquée en tête du fichier). La branche principale est servie par GitHub Pages sous https://lawatch.github.io/5aday/.
+- 2026-12-22 : pour chiffrer la demande d'un sujet, lire avec WebFetch `https://api.apify.com/v2/store?search=<sujet>&limit=20` : utilisateurs sur 30 jours, exécutions et prix de chaque outil concurrent. « 2 utilisateurs » veut dire personne.
+- 2026-12-22 : tester un outil Apify en local avec `ACTOR_TEST_PAY_PER_EVENT=1` montre les erreurs de facturation. Chaque événement y coûte 1 $ fictif, donc prévoir un plafond élevé.

@@ -1,0 +1,11 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "Sponsors",
+      "transformation": { "fields": ["query", "match", "country", "organisation", "city", "routes", "ratings", "kvkNumber", "permitsByYear", "latestPermitMonth", "registerUpdatedAt", "sourceUrl"] },
+      "display": { "component": "table" }
+    }
+  }
+}

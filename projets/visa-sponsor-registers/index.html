@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Visa sponsor check: UK, Netherlands and Ireland employers</title>
+<meta name="description" content="Check one employer or a whole list for work visa sponsorship. Free search across the official UK and Dutch sponsor registers and the Irish employment permit list.">
+<link rel="canonical" href="https://lawatch.github.io/5aday/projets/visa-sponsor-registers/">
+<style>
+:root{color-scheme:light dark;--f:#fff;--p:#f1f4f9;--t:#182030;--s:#566176;--b:#8590a5;--a:#1d4fa8;--i:#fff}
+@media (prefers-color-scheme:dark){:root{--f:#131823;--p:#1c2331;--t:#e8ecf4;--s:#a5afc2;--b:#6c778d;--a:#9dbdf8;--i:#131823}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--f);color:var(--t);font:17px/1.55 system-ui,sans-serif}
+main{max-width:46rem;margin:auto;padding:1.5rem 16px 4rem}
+h1{font-size:1.8rem;line-height:1.2;text-wrap:balance;margin:.5rem 0}
+h2{font-size:1.25rem;margin:2.5rem 0 .5rem}
+a{color:var(--a)}
+form{display:grid;grid-template-columns:2fr 1fr 1fr;gap:1rem;margin:1.5rem 0 1rem}
+label{display:grid;gap:.3rem;align-content:end}
+input,select,textarea{font:inherit;color:inherit;background:var(--f);border:1px solid var(--b);border-radius:6px;padding:.6rem;width:100%;min-width:0}
+:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+#status{min-height:1.6em;margin:0 0 .5rem}
+#results{list-style:none;margin:0;padding:0}
+#results li{border-top:1px solid var(--b);padding:.8rem 0;overflow-wrap:anywhere}
+#results strong{display:block}
+#results span{display:block;color:var(--s)}
+button{font:inherit;font-weight:600;background:var(--a);color:var(--i);border:0;border-radius:6px;padding:.7rem 1rem;cursor:pointer}
+button:disabled{opacity:.6;cursor:default}
+#interest{background:var(--p);border-radius:10px;padding:1rem;margin-top:2.5rem}
+#interest p{margin:0 0 .8rem}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:.45rem .5rem .45rem 0;border-bottom:1px solid var(--b);overflow-wrap:anywhere}
+details th+th,details td+td{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.wide{overflow-x:auto}
+#list-table td,#list-table th{min-width:8rem;vertical-align:top;overflow-wrap:break-word}
+summary{cursor:pointer}
+@media (max-width:36rem){form{grid-template-columns:1fr 1fr}form label:first-child{grid-column:1/-1}}
+</style></head><body><main>
+<h1>Can this employer sponsor a work visa?</h1>
+<p>Search one employer, or check a whole list, in the official UK and Dutch sponsor registers and the list of Irish employers that received employment permits.</p>
+
+<form id="form" role="search">
+<label>Employer name, or Dutch KvK number<input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Example: Booking.com"></label>
+<label>Country<select id="country"><option value="">All three</option><option value="GB">United Kingdom</option><option value="NL">Netherlands</option><option value="IE">Ireland</option></select></label>
+<label>UK town<input id="city" type="search" autocomplete="off" placeholder="Example: Leeds"></label>
+</form>
+<p id="status" role="status">Loading the registers…</p>
+<ul id="results"></ul>
+<button id="more" type="button" hidden>Show more</button>
+<noscript><p>The search needs JavaScript. The official lists are linked below.</p></noscript>
+
+<h2>Check a whole list</h2>
+<p>Paste up to 1,000 employer names, one per line. The names stay in your browser.</p>
+<label>Employers<textarea id="list" rows="5" spellcheck="false" placeholder="Booking.com&#10;Google&#10;Deloitte"></textarea></label>
+<p><button id="check" type="button">Check the list</button> <button id="download" type="button" hidden>Download CSV</button></p>
+<p id="list-status" role="status"></p>
+<div class="wide"><table id="list-table"></table></div>
+
+<section id="interest">
+<p>Would you like to hear when an employer joins or leaves a register? This does not exist yet. One click tells us to build it; we collect no name or email.</p>
+<button id="want" type="button">I would use alerts</button>
+</section>
+
+<h2>What a result means</h2>
+<ul>
+<li><b>United Kingdom:</b> the organisation holds a licence for the routes shown. A B rating means it must improve before it can sponsor new workers.</li>
+<li><b>Netherlands:</b> the organisation is a recognised sponsor for work and highly skilled migrants.</li>
+<li><b>Ireland:</b> employment permits were issued for this employer. Ireland's list shows past permits, so an employer that is missing may still be able to hire you.</li>
+</ul>
+<p>A result does not mean that the employer has a vacancy or will sponsor you. If you find nothing, try the legal name from the contract or the company's website: it often differs from the brand.</p>
+
+<h2>Employers with the most Irish permits in <!--IE-year-->2026<!--/IE-year--></h2>
+<details><summary>Show the top 50</summary>
+<table><!--IE-top--><tr><th>Employer</th><th>2026</th><th>2025</th></tr><tr><td>Redwood Extended Care Facility Unlimited Company</td><td>294</td><td>0</td></tr><tr><td>Dawn Meats Ireland UC</td><td>293</td><td>111</td></tr><tr><td>Google Ireland Limited</td><td>277</td><td>368</td></tr><tr><td>Costern Unlimited Company</td><td>255</td><td>128</td></tr><tr><td>Resilience Healthcare Limited</td><td>247</td><td>117</td></tr><tr><td>Rosderra Irish Meats Group Unlimited Company</td><td>243</td><td>0</td></tr><tr><td>Applus Inspection Services Ireland Limited</td><td>204</td><td>0</td></tr><tr><td>Cork University Hospital</td><td>189</td><td>146</td></tr><tr><td>University Limerick Hospitals Group</td><td>184</td><td>251</td></tr><tr><td>Tata Consultancy Services Limited</td><td>183</td><td>153</td></tr><tr><td>Allpro Security Services Ireland Limited</td><td>179</td><td>2</td></tr><tr><td>Ernst &amp; Young</td><td>170</td><td>278</td></tr><tr><td>Accenture Limited</td><td>158</td><td>195</td></tr><tr><td>InisCare Limited</td><td>156</td><td>73</td></tr><tr><td>Comfort Care Limited</td><td>150</td><td>47</td></tr><tr><td>Mowlam Healthcare Services Unlimited Company</td><td>150</td><td>129</td></tr><tr><td>Nua Healthcare Services Limited</td><td>148</td><td>0</td></tr><tr><td>Bus Átha Cliath - Dublin Bus</td><td>146</td><td>0</td></tr><tr><td>Amazon Development Centre Ireland Limited</td><td>137</td><td>245</td></tr><tr><td>QT Technologies Ireland Limited</td><td>135</td><td>100</td></tr><tr><td>Anglo Beef Processors Ireland Unlimited Company</td><td>130</td><td>30</td></tr><tr><td>Silver Stream Healthcare Management Limited</td><td>127</td><td>28</td></tr><tr><td>Applied Materials Ireland Limited</td><td>114</td><td>50</td></tr><tr><td>University Hospital Kerry</td><td>112</td><td>97</td></tr><tr><td>Circet Networks (Ireland) Limited</td><td>109</td><td>74</td></tr><tr><td>Weltec Engineering Limited</td><td>107</td><td>0</td></tr><tr><td>Amazon Data Services Ireland Limited</td><td>104</td><td>107</td></tr><tr><td>Parade Resources Limited</td><td>104</td><td>0</td></tr><tr><td>Deloitte Ireland LLP</td><td>103</td><td>99</td></tr><tr><td>Platinum Home Care Limited</td><td>99</td><td>75</td></tr><tr><td>Analog Devices International Unlimited Company</td><td>98</td><td>77</td></tr><tr><td>Galway University Hospital</td><td>97</td><td>72</td></tr><tr><td>Amazon Web Services EMEA SARL</td><td>96</td><td>125</td></tr><tr><td>Callinan Coaches Limited</td><td>96</td><td>50</td></tr><tr><td>Farm Solutions Ltd</td><td>87</td><td>50</td></tr><tr><td>Communicare Agency Limited</td><td>85</td><td>55</td></tr><tr><td>Cuala Senior Care Limited</td><td>85</td><td>45</td></tr><tr><td>Danu Home Care Limited</td><td>84</td><td>0</td></tr><tr><td>Mastercard Ireland Limited</td><td>84</td><td>89</td></tr><tr><td>Microsoft Ireland Research Unlimited Company</td><td>84</td><td>55</td></tr><tr><td>Intel Ireland Limited</td><td>83</td><td>74</td></tr><tr><td>Kel-Tech Engineering (Waterford) Limited</td><td>82</td><td>69</td></tr><tr><td>Our Lady of Lourdes Hospital Drogheda</td><td>82</td><td>33</td></tr><tr><td>Bus Éireann - Irish Bus</td><td>81</td><td>10</td></tr><tr><td>Eli Lilly Kinsale Limited</td><td>81</td><td>69</td></tr><tr><td>Infosys Limited</td><td>81</td><td>80</td></tr><tr><td>TLC Health Services Limited</td><td>81</td><td>86</td></tr><tr><td>Grant Thornton Corporate Finance Limited</td><td>78</td><td>63</td></tr><tr><td>CV Homecare Solutions Limited</td><td>75</td><td>0</td></tr><tr><td>Amazon Ireland Support Services Limited</td><td>74</td><td>73</td></tr><!--/IE-top--></table></details>
+
+<h2>Sources</h2>
+<ul>
+<li><a href="https://www.gov.uk/government/publications/register-of-licensed-sponsors-workers">UK register of licensed sponsors: workers</a>, Home Office, <!--GB-date-->22 December 2026<!--/GB-date-->: <!--GB-count-->126,977<!--/GB-count--> organisations. Contains public sector information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>.</li>
+<li><a href="https://ind.nl/en/public-register-recognised-sponsors/public-register-work">Dutch public register of recognised sponsors: work</a>, IND, <!--NL-date-->1 December 2026<!--/NL-date-->: <!--NL-count-->13,128<!--/NL-count--> organisations.</li>
+<li><a href="https://www.gov.ie/en/department-of-enterprise-tourism-and-employment/publications/employment-permit-statistics-2026">Irish employment permits issued to companies</a>, Department of Enterprise, Tourism and Employment, permits up to <!--IE-date-->November 2026<!--/IE-date-->: <!--IE-count-->13,605<!--/IE-count--> employers over two years.</li>
+</ul>
+<p>This is an independent site, not a government service. It is a copy: check the official register before you decide. People listed under their own name are left out.</p>
+</main>
+<script src="search.js"></script>
+<script src="../mesure.js" data-test="visa-sponsors"></script>
+</body></html>
