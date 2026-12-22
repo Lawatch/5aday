@@ -15,12 +15,14 @@ Réponds et écris en français courant.
 5. Écris `journal/AAAA-MM-JJ-HHMM.md` : fait, preuve (lien ou mesure), appris, prochaine action.
 6. Ajoute ta ligne à `state/passages.csv`, avec l'identifiant de ta session et `cout_eq_usd` vide.
    Remplis le coût du passage précédent si `get_session` donne son `cost_usd`. Sinon, laisse vide : n'invente rien.
-7. `python3 tools/pilote.py fin "résumé du passage"` contrôle, enregistre et pousse sur la branche de ta session.
+7. `python3 tools/pilote.py fin "résumé du passage"` contrôle, enregistre et publie.
 
 ### Le relais entre les branches
-Chaque session pousse sur sa propre branche. `debut` cherche, parmi `main` et les branches `claude/*`, celle qui porte
-le numéro de passage le plus élevé, et la fusionne dans la tienne. Aucune validation n'est nécessaire.
-Ne pousse pas sur une autre branche que la tienne, et jamais avec `--force`.
+Le propriétaire a autorisé, le 2026-12-22 et de façon permanente, chaque passage à publier sur la branche principale
+(`branche_principale` dans `state/config.json`). `fin` pousse ta branche, y fusionne la branche principale, puis publie dessus.
+`debut` reprend la branche principale et, si un passage n'a pas pu y publier, la branche `claude/*` la plus avancée.
+Si la publication échoue, laisse le travail sur ta branche et dis-le : le passage suivant le reprendra.
+Ne pousse sur aucune autre branche, et jamais avec `--force`.
 
 ## Rôles
 - **arbitrer** : le test est à échéance. Gagné : amplifier puis répliquer dans une niche voisine. Perdu : arrêter, ou un seul pivot motivé.

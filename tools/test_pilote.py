@@ -82,6 +82,8 @@ class Relais(unittest.TestCase):
             shutil.copytree(p.RACINE, d / "un", dirs_exist_ok=True,
                             ignore=shutil.ignore_patterns(".git", "__pycache__"))
             un, deux = d / "un", d / "deux"
+            cfg = un / "state/config.json"
+            cfg.write_text(cfg.read_text().replace("claude/project-thread-asho8n", "main"))
             entete = "numero,date_utc,role,experience,session,cout_eq_usd,resume\n"
             csv1 = entete + "1,2026-12-01T08:00Z,explorer,,s,,r\n"
             (un / "state/passages.csv").write_text(csv1)
@@ -95,8 +97,13 @@ class Relais(unittest.TestCase):
             g(un, "config", "user.name", "t")
             g(un, "config", "user.email", "t@t")
             g(un, "config", "commit.gpgsign", "false")
-            self.assertIn("claude/un", lance(un, "fin", "passage 2"))
-            self.assertIn("Relais repris depuis claude/un", lance(deux, "debut"))
+            # Un autre fil publie entre-temps : son travail doit être conservé.
+            (deux / "autre.txt").write_text("x")
+            for c in (("add", "-A"), ("commit", "-qm", "autre"), ("push", "-q", "origin", "claude/deux:main")):
+                g(deux, *c)
+            self.assertIn("Publié sur main", lance(un, "fin", "passage 2"))
+            self.assertTrue((un / "autre.txt").exists())
+            lance(deux, "debut")
             self.assertIn("2,2026-12-02", (deux / "state/passages.csv").read_text())
             self.assertNotIn("Relais repris", lance(deux, "debut"))
 
