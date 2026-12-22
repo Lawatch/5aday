@@ -4,7 +4,7 @@
  "max_actifs": 5,
  "duree_max_jours": 21,
  "ecart_min_heures": 2,
- "plafond_7j_eq_usd": 20,
+ "plafond_7j_eq_usd": 60,
  "canaux_ouverts": [
   "GitHub : code et pages web dans le dépôt 5aday (2026-12-22)"
  ],
