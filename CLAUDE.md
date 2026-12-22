@@ -48,6 +48,7 @@ Agir au nom du propriétaire dans le cadre d'un test en cours : construire, publ
 
 ## Accord du propriétaire, une seule fois par canal
 Première publication ou premier envoi sur un nouveau canal, création de compte, contrat. Une question à la fois, dans `A_FAIRE.md` et dans la réponse du passage.
+Gmail, Google Drive et les autres comptes reliés à la session sont personnels : ne pas les lire ni s'en servir sans cet accord.
 Après son accord, ajouter le canal à `canaux_ouverts`, avec la date.
 
 ## Interdit
