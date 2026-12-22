@@ -4,7 +4,7 @@
   pilote.py            tableau de bord et rôle
   pilote.py debut      reprend le dernier état du relais, puis affiche le tableau de bord
   pilote.py controle   vérifie la cohérence des fichiers
-  pilote.py fin "msg"  contrôle, enregistre et pousse sur la branche courante
+  pilote.py fin "msg"  contrôle, enregistre, pousse sur la branche courante puis sur la branche principale
 """
 import csv
 import datetime as dt
@@ -135,6 +135,16 @@ def numero(ref):
         return 0
 
 
+def principale():
+    return charger()[0]["branche_principale"]
+
+
+def fusionner_principale():
+    ref = "refs/remotes/origin/" + principale()
+    if git("rev-parse", "--verify", "--quiet", ref, ok=False):
+        git("merge", "--quiet", "--no-edit", ref)
+
+
 def reprendre():
     if git("status", "--porcelain"):
         sys.exit("Des fichiers sont modifiés : les enregistrer avant de reprendre le relais.")
@@ -143,6 +153,7 @@ def reprendre():
                "refs/remotes/origin/main", "refs/remotes/origin/claude").splitlines()
     if not refs:
         return
+    fusionner_principale()
     source = max(refs, key=numero)
     if numero(source) > numero("HEAD"):
         git("merge", "--quiet", "--no-edit", source)
@@ -174,6 +185,15 @@ def finir(message):
         git("commit", "--quiet", "-m", message)
     git("push", "--quiet", "-u", "origin", branche)
     print("Poussé sur", branche)
+    if branche == principale():
+        return
+    git("fetch", "--quiet", "origin", "+refs/heads/*:refs/remotes/origin/*")
+    fusionner_principale()
+    err = controler(*charger())
+    if err:
+        sys.exit("ERREURS après fusion, branche principale inchangée\n- " + "\n- ".join(err))
+    git("push", "--quiet", "origin", branche, f"{branche}:{principale()}")
+    print("Publié sur", principale())
 
 
 def main(args):
