@@ -70,10 +70,10 @@ python3 build.py             # refresh data/ and the figures in index.html
 python3 -m pytest tests && node tests/test_search.js
 ```
 
-Weekly change report (added, removed, downgraded to B, no longer B-rated). Run it before `build.py`, which replaces the saved registers it compares with:
+GOV.UK only keeps the latest UK register. Each run of `build.py` first logs what changed (added, removed, downgraded to B, no longer B-rated) in `data/changes-gb.csv`, so run it every working day. `python3 build.py GB` refreshes the UK only. The history starts on 22 December 2026. Weekly report:
 
 ```
-python3 veille.py GB --care --out /tmp/changes.csv
+python3 veille.py GB --since 2026-12-28 --care --out /tmp/changes.csv
 ```
 
 `samples/` holds an example. `--care` recognises care and health providers by their name only, so it misses some.

@@ -126,7 +126,9 @@ def choisir_role(cfg, exps, passages, maintenant, dernier_bilan=None):
         return "bilan", "bilan de la semaine"
     idees = sorted((e for e in exps if e["statut"] == "idee" and not e.get("bloque_par")), key=score, reverse=True)
     # Le test libre le moins récemment travaillé passe en premier, une fois par jour au plus.
-    libres = sorted((e for e in actifs if not e.get("bloque_par") and e.get("dernier_passage", "") < jour.isoformat()),
+    # "attendre" : aucun passage à y consacrer avant l'échéance.
+    libres = sorted((e for e in actifs if not e.get("bloque_par") and not e.get("attendre")
+                     and e.get("dernier_passage", "") < jour.isoformat()),
                     key=lambda e: e.get("dernier_passage", ""))
     explorer = None
     if len(idees) < cfg["idees_min"]:

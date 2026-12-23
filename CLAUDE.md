@@ -7,6 +7,8 @@ Réponds et écris en français courant.
 ## Déroulé d'un passage
 1. `python3 tools/pilote.py debut` reprend le dernier état du relais, puis affiche le tableau de bord et ton rôle.
    Si le rôle est `repos`, dis pourquoi en une ligne et arrête-toi sans rien modifier.
+   Lance ensuite `python3 build.py GB` dans `projets/visa-sponsor-registers` (10 secondes, `pip install openpyxl` si besoin) :
+   GOV.UK ne garde que le dernier registre, donc un jour manqué est un changement perdu pour l'offre `donnees-visa-pro`.
 2. Lis `state/apprentissages.md`, `A_FAIRE.md`, le dernier journal et les réponses récentes du propriétaire dans le projet.
 3. Joue UN rôle sur UN test et produis une action réellement faite : une offre prête à envoyer à un payeur identifié, un dossier déposable, un outil qui marche, une mesure sur de vrais visiteurs.
    Une note de recherche seule ne suffit pas. Si tu explores et qu'un sujet tient, construis sa première version dans le même passage.
@@ -34,6 +36,7 @@ Ne pousse sur aucune autre branche, et jamais avec `--force`.
 ## Arbitrage
 - Huit tests actifs au maximum, 21 jours au maximum chacun, et deux au plus par `famille` : ne jamais dépendre d'un seul site ou d'une seule idée.
 - Un passage sur deux explore des pistes nouvelles, l'autre fait avancer les tests en cours. `pilote.py` alterne.
+- Champ `attendre` (avec la raison) : le test reste actif jusqu'à l'échéance, mais aucun passage ne lui est consacré.
 - Champ `compte` de chaque test actif : `aucun`, ou `commun` pour le compte d'encaissement unique. Une piste qui demande
   son propre compte ne démarre pas : la noter `idee` avec `bloque_par`, et passer à la suivante.
 - Avant de construire, écrire dans la fiche : hypothèse, mesure, objectif chiffré, échéance, critère d'arrêt,

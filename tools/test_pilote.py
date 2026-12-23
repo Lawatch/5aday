@@ -42,6 +42,9 @@ class Role(unittest.TestCase):
         self.assertEqual(self.role(IDEES + [actif], [dict(passage(1, 5), role="publier")]), "explorer")
         self.assertEqual(self.role(IDEES[:2] + [actif]), "explorer")
         self.assertEqual(self.role(IDEES + [exp("x", "publication", bloque_par="fil")], apres), "explorer")
+        attente = exp("x", "publication", attendre="canal faible")
+        self.assertEqual(self.role(IDEES + [attente], apres), "explorer")
+        self.assertEqual(self.role(IDEES + [{**attente, "echeance": "2026-12-23"}], apres), "arbitrer")
 
     def test_repos(self):
         self.assertEqual(self.role(IDEES, [passage(1, 1)]), "repos")

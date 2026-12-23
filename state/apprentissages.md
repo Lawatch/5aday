@@ -17,3 +17,4 @@
 - 2026-12-22 : GOV.UK redirige les anciens fichiers du registre des parrains vers le dernier. Lancer `veille.py` avant `build.py`, sinon la comparaison de la semaine est perdue.
 - 2026-12-22 : ne pas prospecter par e-mail en Allemagne : la loi (UWG, article 7) exige l'accord préalable, même entre entreprises. Vérifier la règle du pays avant de préparer un e-mail.
 - 2026-12-22 : pour trouver un site mal traduit, partir d'un annuaire de marques, puis lire avec WebFetch la page livraison et la page contact en anglais : ce sont les plus fautives. Vérifier chaque citation par une seconde lecture et avec la page d'origine. « Vice » est correct en anglais britannique : ne pas le compter comme une faute.
+- 2026-12-23 : une source publique qui ne garde que sa dernière version (registre GOV.UK) donne une donnée vendable si on enregistre ses changements chaque jour. Commencer l'archivage dès le premier jour du test.

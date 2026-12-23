@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
 """Refresh the web page: download the registers, write data/*.json and the figures inside index.html.
 
-Run from this folder, with openpyxl installed: python3 build.py
+Run from this folder, with openpyxl installed: python3 build.py [GB NL IE]
+The UK changes since the saved register go to data/changes-gb.csv. See veille.py.
 """
 import datetime as dt
 import html
 import json
 import pathlib
 import re
+import sys
 
+import veille
 from src.registers import COUNTRIES, load
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -55,22 +58,25 @@ def fill(page, name, content):
 
 
 def main():
-    registers = {country: load(country) for country in COUNTRIES}
+    registers = {country: load(country) for country in sys.argv[1:] or COUNTRIES}
     for country, records in registers.items():
         if len(records) < MINIMUM[country]:
             raise SystemExit(f"{country}: only {len(records)} organisations, nothing written")
     page = (HERE / "index.html").read_text("utf-8")
     for country, records in registers.items():
+        if country == "GB":
+            print(veille.log_changes(veille.saved("GB"), records), "UK changes logged")
         write(country, records)
         page = fill(page, f"{country}-count", f"{len(records):,}")
         page = fill(page, f"{country}-date", day(records[0]["registerUpdatedAt"]))
         print(country, len(records), records[0]["registerUpdatedAt"])
-    year, previous = registers["IE"][0]["permitsByYear"]
-    top = sorted(registers["IE"], key=lambda r: -r["permitsByYear"][year])[:50]
-    page = fill(page, "IE-year", year)
-    page = fill(page, "IE-top", f"<tr><th>Employer</th><th>{year}</th><th>{previous}</th></tr>" + "".join(
-        f"<tr><td>{html.escape(r['organisation'])}</td><td>{r['permitsByYear'][year]:,}</td>"
-        f"<td>{r['permitsByYear'][previous]:,}</td></tr>" for r in top))
+    if "IE" in registers:
+        year, previous = registers["IE"][0]["permitsByYear"]
+        top = sorted(registers["IE"], key=lambda r: -r["permitsByYear"][year])[:50]
+        page = fill(page, "IE-year", year)
+        page = fill(page, "IE-top", f"<tr><th>Employer</th><th>{year}</th><th>{previous}</th></tr>" + "".join(
+            f"<tr><td>{html.escape(r['organisation'])}</td><td>{r['permitsByYear'][year]:,}</td>"
+            f"<td>{r['permitsByYear'][previous]:,}</td></tr>" for r in top))
     (HERE / "index.html").write_text(page, "utf-8")
 
 
