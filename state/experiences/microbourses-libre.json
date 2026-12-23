@@ -1,0 +1,15 @@
+{
+ "id": "microbourses-libre",
+ "famille": "bourses",
+ "nom": "Microbourse pour un logiciel libre (FUTO, 1 000 à 5 000 $)",
+ "statut": "idee",
+ "potentiel": 3,
+ "probabilite": 1,
+ "autonomie": 3,
+ "effort": 3,
+ "sources": [
+  "https://futo.tech/grants",
+  "https://yueyuel.github.io/awesome-grants/assets/data/grants.json"
+ ],
+ "note": "Candidature par simple e-mail, sans compte, ouverte en continu et au monde entier. 52 projets aidés pour plus de 60 000 $, presque tous déjà connus et utilisés. À tenter seulement avec un outil libre qui a de vrais utilisateurs. NLnet refuse les propositions écrites par IA, Emergent Ventures limite l'IA à la relecture."
+}

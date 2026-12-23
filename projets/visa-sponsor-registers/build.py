@@ -2,7 +2,8 @@
 """Refresh the web page: download the registers, write data/*.json and the figures inside index.html.
 
 Run from this folder, with openpyxl installed: python3 build.py [GB NL IE]
-The UK changes since the saved register go to data/changes-gb.csv. See veille.py.
+The UK changes since the saved register go to data/changes-gb.csv, see veille.py.
+Those of the student sponsors go to data/changes-gb-students.csv, see etudiants.py.
 """
 import datetime as dt
 import html
@@ -11,8 +12,9 @@ import pathlib
 import re
 import sys
 
+import etudiants
 import veille
-from src.registers import COUNTRIES, load
+from src.registers import COUNTRIES, SourceError, load
 
 HERE = pathlib.Path(__file__).resolve().parent
 MINIMUM = {"GB": 100_000, "NL": 9_000, "IE": 5_000}  # a much smaller register means a broken download
@@ -70,6 +72,11 @@ def main():
         page = fill(page, f"{country}-count", f"{len(records):,}")
         page = fill(page, f"{country}-date", day(records[0]["registerUpdatedAt"]))
         print(country, len(records), records[0]["registerUpdatedAt"])
+    if "GB" in registers:  # a second register, for the change history only: it must not block the page
+        try:
+            print(etudiants.update(etudiants.load()), "UK student register changes logged")
+        except SourceError as error:
+            print("WARNING, student register not logged:", error)
     if "IE" in registers:
         year, previous = registers["IE"][0]["permitsByYear"]
         top = sorted(registers["IE"], key=lambda r: -r["permitsByYear"][year])[:50]

@@ -1,0 +1,29 @@
+{
+ "id": "donnees-etudiants",
+ "famille": "vente directe de données",
+ "compte": "commun",
+ "nom": "Alerte hebdomadaire sur les écoles et universités britanniques autorisées à recruter des étudiants étrangers",
+ "statut": "publication",
+ "potentiel": 3,
+ "probabilite": 2,
+ "autonomie": 5,
+ "effort": 1,
+ "hypothese": "Des cabinets qui conseillent écoles et universités, puis des agences de recrutement d'étudiants, paieraient pour savoir vite quel établissement passe sous plan d'action, reçoit sa note rouge, orange ou verte, ou perd sa licence",
+ "mesure": "E-mails envoyés, réponses reçues, essais acceptés, abonnements payés",
+ "seuil": "1 essai gratuit accepté sur 3 e-mails, puis 1 abonnement payé à 40 £ par mois",
+ "critere_arret": "Aucune réponse positive le 2027-01-12 après 3 e-mails et une relance chacun au plus : arrêt. L'archivage continue, il ne coûte rien",
+ "canal": "E-mail personnalisé à l'adresse professionnelle publiée, envoyé après l'appui du propriétaire. Royaume-Uni d'abord",
+ "encaissement": "40 £ par mois sans engagement, après deux fichiers gratuits, sur le compte unique d'encaissement (à ouvrir au premier oui)",
+ "sources": [
+  "https://www.gov.uk/government/publications/register-of-licensed-sponsors-students",
+  "https://www.gov.uk/government/publications/student-sponsor-guidance/student-sponsor-compliance-accessible",
+  "https://updates.freemovement.org.uk/about"
+ ],
+ "note": "Mesuré le 2026-12-23 : 928 établissements, dont 15 sous plan d'action (7 universités, 2 collèges publics, 6 écoles) et 58 en probation. Moment favorable : les notes rouge, orange et verte seront publiées toutes ensemble dans ce registre, à une date non annoncée (guide officiel, paragraphe 2.87). etudiants.py suit toute nouvelle colonne, donc ces notes aussi. Concurrent : Free Movement a une recherche gratuite avec archive depuis juin 2021 (présence et retrait) ; sa page ne mentionne ni les plans d'action ni les alertes par établissement. Vendre donc l'alerte triée, jamais l'historique. Collecte : build.py GB lance aussi etudiants.py. Rapport du lundi : python3 etudiants.py --since <lundi précédent> --out <fichier>.",
+ "emails_prepares": 1,
+ "emails_envoyes": 0,
+ "reponses": 0,
+ "debut": "2026-12-23",
+ "echeance": "2027-01-12",
+ "dernier_passage": "2026-12-23"
+}

@@ -1,0 +1,14 @@
+{
+ "id": "petits-marches-publics",
+ "famille": "marchés publics",
+ "nom": "Répondre à de petits marchés publics faisables à distance",
+ "statut": "arretee",
+ "potentiel": 4,
+ "probabilite": 1,
+ "autonomie": 2,
+ "effort": 4,
+ "sources": [
+  "https://www.contractsfinder.service.gov.uk/Published/Notices/OCDS/Search?publishedFrom=2026-12-16T00:00:00&stages=tender&limit=100"
+ ],
+ "decision": "2026-12-23 : écartée après mesure. Une quarantaine d'avis britanniques lus, publiés du 16 au 23 décembre : aucun de moins de 30 000 £ qui soit un travail de données, de rédaction ou de site faisable entièrement à distance. Le plus proche est une étude à 30 000 £, qui suppose une équipe d'économistes."
+}

@@ -79,3 +79,7 @@ python3 veille.py GB --since 2026-12-28 --care --out /tmp/changes.csv
 `samples/` holds an example. `--care` recognises care and health providers by their name only, so it misses some.
 
 Before publishing on Apify, copy the event of `.actor/pay_per_event.json` into the pricing settings and do not price `apify-default-dataset-item`, or users would pay for companies without a match.
+
+## Student sponsors
+
+`etudiants.py` keeps a daily history of the UK [register of student sponsors](https://www.gov.uk/government/publications/register-of-licensed-sponsors-students): sponsors added or removed, and changes of status, route or compliance mention such as "Subject To Action Plan". `python3 build.py GB` runs it too. Changes are in `data/changes-gb-students.csv`, from 23 December 2026 on.

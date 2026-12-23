@@ -1,0 +1,16 @@
+{
+ "id": "verification-scientifique",
+ "famille": "vérification",
+ "nom": "Être payé pour trouver des erreurs dans des articles scientifiques (programme ERROR, université de Berne)",
+ "statut": "idee",
+ "potentiel": 2,
+ "probabilite": 1,
+ "autonomie": 2,
+ "effort": 4,
+ "bloque_par": "Le programme choisit lui-même ses relecteurs, des spécialistes identifiés",
+ "sources": [
+  "https://dig.psy.unibe.ch/research/current_projects/error_estimating_the_reliability_and_robustness_of_research/index_eng.html",
+  "https://error.reviews/"
+ ],
+ "note": "Payeur réel jusqu'en janvier 2028 : une base fixe, plus un supplément selon la gravité des erreurs. Conditions de candidature non vérifiées."
+}
